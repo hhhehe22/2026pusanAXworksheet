@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인문대학 웹앱 메이커 워크시트 (4~7회차)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --g-blue: #1A73E8;
+      --g-blue-hover: #1557B0;
+      --g-blue-bg: #E8F0FE;
+      --g-red: #EA4335;
+      --g-red-bg: #FCE8E6;
+      --g-yellow: #F9AB00;
+      --g-yellow-bg: #FEF7E0;
+      --g-green: #34A853;
+      --g-green-bg: #E6F4EA;
+      --text-main: #202124;
+      --text-sub: #5F6368;
+      --border: #DADCE0;
+      --bg-page: #FFFFFF;
+      --bg-card: #F8F9FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 100px;
+    }
+
+    /* Google 4-color Top Bar */
+    .google-bar {
+      display: flex;
+      height: 4px;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .google-bar div:nth-child(1) { flex: 1; background: var(--g-blue); }
+    .google-bar div:nth-child(2) { flex: 1; background: var(--g-red); }
+    .google-bar div:nth-child(3) { flex: 1; background: var(--g-yellow); }
+    .google-bar div:nth-child(4) { flex: 1; background: var(--g-green); }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .badge-cms {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 16px;
+      background: var(--g-green-bg);
+      color: var(--g-green);
+      margin-bottom: 8px;
+    }
+    .badge-cms.default-mode {
+      background: var(--g-blue-bg);
+      color: var(--g-blue);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+    .subtitle {
+      color: var(--text-sub);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Student Info Bar */
+    .student-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      background: var(--bg-card);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .info-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .info-field input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #FFF;
+      font-family: inherit;
+    }
+    .info-field input:focus {
+      outline: none;
+      border-color: var(--g-blue);
+      box-shadow: 0 0 0 2px var(--g-blue-bg);
+    }
+
+    /* Session Tabs */
+    .tabs-container {
+      max-width: 960px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 12px 18px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text-main); background: var(--bg-card); border-radius: 8px 8px 0 0; }
+    .tab-btn.active[data-session="4"] { color: var(--g-blue); border-bottom-color: var(--g-blue); }
+    .tab-btn.active[data-session="5"] { color: var(--g-red); border-bottom-color: var(--g-red); }
+    .tab-btn.active[data-session="6"] { color: #B06000; border-bottom-color: var(--g-yellow); }
+    .tab-btn.active[data-session="7"] { color: var(--g-green); border-bottom-color: var(--g-green); }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(60,64,67,0.06);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F3F4;
+    }
+    .section-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--g-blue-bg);
+      color: var(--g-blue);
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FFF;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--g-blue);
+      box-shadow: 0 0 0 3px var(--g-blue-bg);
+    }
+    textarea.form-control { min-height: 84px; resize: vertical; }
+
+    /* Helper Prompt Boxes */
+    .helper-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--g-blue);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .helper-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .helper-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--g-blue);
+    }
+    .helper-pre {
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: var(--text-main);
+      background: #FFF;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #E8EAED;
+    }
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-small:hover { background: #F1F3F4; }
+
+    /* Timer Box for Session 7 */
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--g-green-bg);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .timer-display {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--g-green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      z-index: 90;
+    }
+    .action-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .save-status {
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-group { display: flex; gap: 10px; }
+    .btn-primary {
+      background: var(--g-blue);
+      color: #FFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover { background: var(--g-blue-hover); }
+    .btn-outline {
+      background: #FFF;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-outline:hover { background: var(--bg-card); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(32,33,36,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #FFF;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+    .modal-title { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--g-blue); }
+    .modal-steps { margin: 16px 0; padding-left: 20px; font-size: 14px; color: var(--text-main); }
+    .modal-steps li { margin-bottom: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<div class="google-bar"><div></div><div></div><div></div><div></div></div>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div id="cmsStatusBadge" class="badge-cms default-mode">● 기본 내장 워크시트 모드</div>
+      <h1>인문대학 웹앱 메이커 · 통합 워크시트</h1>
+      <p class="subtitle">작성 내용은 브라우저에 자동 저장되며, 완료 후 버튼 한 번으로 구글 문서(Google Docs)에 내보낼 수 있습니다.</p>
+    </div>
+    <button class="btn-outline" onclick="openConfigModal()" style="font-size:12px; padding:6px 12px;">⚙ 구글 시트 연동 설정</button>
+  </div>
+
+  <div class="student-info">
+    <div class="info-field">
+      <label>학번</label>
+      <input type="text" id="meta_id" placeholder="예: 202612345" oninput="saveState()" />
+    </div>
+    <div class="info-field">
+      <label>이름</label>
+      <input type="text" id="meta_name" placeholder="예: 홍길동" oninput="saveState()" />
+    </div>
+    <div class="info-field">
+      <label>전공</label>
+      <input type="text" id="meta_major" placeholder="예: 국어국문학과" oninput="saveState()" />
+    </div>
+  </div>
+</header>
+
+<div class="tabs-container" id="sessionTabs"></div>
+
+<main id="worksheetContainer"></main>
+
+<div class="action-bar">
+  <div class="action-inner">
+    <div class="save-status">
+      <span style="color:var(--g-green);">✔</span>
+      <span id="saveStatusText">입력 내용이 자동 저장됩니다.</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline" onclick="resetCurrentAnswers()">현재 입력 초기화</button>
+      <button class="btn-primary" onclick="exportToGoogleDocs()">
+        <span>구글 문서로 내보내기 (docs.new)</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Export Guide Modal -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal-card">
+    <div class="modal-title">구글 문서(Google Docs) 생성 준비 완료</div>
+    <p style="font-size:14px; color:var(--text-sub);">작성하신 모든 워크시트 내용이 깔끔한 표 서식으로 클립보드에 복사되었습니다.</p>
+    <ol class="modal-steps">
+      <li>아래 <strong>[새 구글 문서 열기]</strong> 버튼을 누릅니다.</li>
+      <li>열린 빈 문서 화면에서 <strong>Ctrl + V</strong> (맥은 <strong>Cmd + V</strong>)를 눌러 붙여넣기 합니다.</li>
+      <li>오른쪽 위 <strong>[공유] → [링크가 있는 모든 사용자(뷰어)]</strong>로 변경 후 링크를 복사해 인장 사이트에 제출하세요.</li>
+    </ol>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('exportModal')">닫기</button>
+      <button class="btn-primary" onclick="window.open('https://docs.new', '_blank')">새 구글 문서 열기 (docs.new)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Google Sheet CMS Config Modal -->
+<div class="modal-backdrop" id="configModal">
+  <div class="modal-card">
+    <div class="modal-title">구글 시트(CMS) 실시간 연동 안내</div>
+    <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px;">
+      교수자용 구글 시트에서 <strong>[파일 → 공유 → 웹에 게시 → 쉼표로 구분된 값(.csv)]</strong>을 선택한 뒤 생성된 링크를 아래에 입력하거나, 배포 주소 뒤에 <code>?csv=시트주소</code>를 붙여 학생들에게 공유하세요.
+    </p>
+    <div class="form-group">
+      <label class="form-label">구글 시트 웹 게시 CSV URL</label>
+      <input type="text" id="csvUrlInput" class="form-control" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="clearCsvUrl()">기본값 복원</button>
+      <button class="btn-outline" onclick="closeModal('configModal')">취소</button>
+      <button class="btn-primary" onclick="applyCsvUrl()">연동 및 새로고침</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // [교수자 설정 영역] 아래 DEFAULT_SHEET_CSV_URL에 구글 시트 '웹에 게시(CSV)' 링크를
+  // 붙여넣어 두시면, 학생들이 별도 설정 없이 접속 즉시 선생님 시트 내용을 불러옵니다.
+  // =========================================================================
+  const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQLbnidElp_0q-H9yq95CNFBGnJ5bNLYR868DcUjoyXUMTUim_QT6KBp_M0G_oYaCiX-gVHEGN7RLvd/pub?output=csv";
+
+  // 기본 내장 데이터 (구글 시트 미연결 시에도 100% 동일하게 작동)
+  const FALLBACK_DATA = [
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_app_name", label:"내 앱 이름", type:"text", placeholder:"예: 고전 시어 탐험기", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_target", label:"1. 누가 쓰나 (타겟)", type:"text", placeholder:"예: 한자어와 옛말 풀이가 막막한 국문과 1학년", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_pain", label:"2. 어떤 불편을 겪나", type:"textarea", placeholder:"예: 원문 읽을 때 일일이 사전을 찾느라 독서 흐름이 끊김", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_ai_role", label:"3. 앱(또는 AI)이 할 일", type:"textarea", placeholder:"예: 문장을 넣으면 현대어 풀이와 핵심 배경지식을 표로 정리해 줌", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_human_role", label:"4. 내가 판단할 일", type:"text", placeholder:"예: 작품의 최종 문학적 해석과 감상은 사용자가 직접 내림", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_ai_use", label:"5. AI 기능 포함 여부", type:"select", placeholder:"", options:"AI 기능 넣음 (5회차 AI Studio 활용)|AI 기능 안 넣음 (데이터 기록·아카이브 중심)" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_role", label:"1. 역할", type:"textarea", placeholder:"너는 [누구]가 [언제] [무엇]을 하도록 돕는 전문가야.", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_criteria", label:"2. 판단 기준", type:"textarea", placeholder:"[무엇]을 보고 판단해. 기준은 아래와 같아. (기준 3~5개)", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_dont", label:"3. 하지 말 것", type:"textarea", placeholder:"[내가 판단할 일]은 네가 정하지 마. 넘으면 안 되는 선을 적어 주세요.", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_unknown", label:"4. 모를 때 할 말", type:"text", placeholder:"예: 제가 가진 전공 자료 범위 밖의 내용이라 정확한 답변이 어렵습니다.", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_format", label:"5. 답 모양", type:"text", placeholder:"예: 3줄 요약 후 핵심 단어 비교표로 출력", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"3칸", section_title:"Skill로 먼저 테스트하기 (길들이기)", field_id:"s4_test_log", label:"예상 질문 5개 테스트 및 지시문 수정 기록", type:"textarea", placeholder:"질문 1: ... -> 결과(○/△/✕) -> 고친 지시문 문장", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"4칸", section_title:"지식 경계 카드 (환각 방지 안전장치)", field_id:"s4_know", label:"아는 것 (답할 수 있는 범위)", type:"textarea", placeholder:"예: 내가 입력한 20세기 한국 현대시 20편의 시어와 배경", options:"" },
+    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"4칸", section_title:"지식 경계 카드 (환각 방지 안전장치)", field_id:"s4_dont_know", label:"모르는 것 (범위 밖의 질문)", type:"textarea", placeholder:"예: 2000년대 이후 최신 유행어, 자료에 없는 작가의 사생활", options:"" },
+
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"1칸", section_title:"사용자 흐름 3칸 (화면 설계)", field_id:"s5_flow_start", label:"처음 (진입/로그인)", type:"text", placeholder:"예: 학번과 이름을 입력해 로그인한다.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"1칸", section_title:"사용자 흐름 3칸 (화면 설계)", field_id:"s5_flow_mid", label:"중간 (핵심 활동)", type:"text", placeholder:"예: 분석할 문장을 입력하고 '분석하기' 버튼을 누른다.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"1칸", section_title:"사용자 흐름 3칸 (화면 설계)", field_id:"s5_flow_end", label:"끝 (결과/저장)", type:"text", placeholder:"예: 결과 카드를 확인하고 내 기록함에 저장한다.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"2칸", section_title:"AI Studio 첫 요청 & 로그인 구현하기", field_id:"s5_login_type", label:"로그인 구현 방식 선택", type:"select", placeholder:"", options:"간단한 학번·이름(또는 PIN) 입력 로그인|구글 계정 로그인(OAuth)" },
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"2칸", section_title:"AI Studio 첫 요청 & 로그인 구현하기", field_id:"s5_ai_plan", label:"AI Studio가 제안한 화면/기능 목록 요약", type:"textarea", placeholder:"Build에서 생성 전 보여준 화면 목록과 기능 목록을 요약해 적으세요.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"2칸", section_title:"AI Studio 첫 요청 & 로그인 구현하기", field_id:"s5_ai_diff", label:"내 의도와 달라 수정 요청한 부분", type:"textarea", placeholder:"예: 로그인 화면이 생략되어 접속 직후 로그인 창이 먼저 뜨도록 수정함", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"3칸", section_title:"고친 기록 (바이브 코딩 실습)", field_id:"s5_vibe_log", label:"한 번에 한 가지씩 콕 집어 수정한 기록", type:"textarea", placeholder:"1. 상단에 'OOO님 환영합니다' 문구와 로그아웃 버튼 추가 (○)", options:"" },
+
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_bg", label:"1. 배경 (왜 이 앱이 필요한지 2~3줄)", type:"textarea", placeholder:"기획 배경과 인문학적 문제의식을 2~3줄로 정리하세요.", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_user", label:"2. 사용자 (누가, 언제, 어디서 쓰나)", type:"text", placeholder:"예: 전공 수업 발표를 준비하는 인문대 학부생", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_func", label:"4. 핵심 기능 (딱 1개, 입력과 출력을 구체적으로)", type:"textarea", placeholder:"예: 원문 텍스트를 입력하면 핵심 개념 3가지와 시대적 배경 카드를 출력함", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_nogo", label:"6. 하지 않을 것 (이번에 안 만들 기능)", type:"text", placeholder:"예: 결제 기능, 타인과의 실시간 채팅, 복잡한 회원가입", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_done", label:"7. 완료 조건 ('이렇게 되면 완성이다' 기준 3줄)", type:"textarea", placeholder:"지식 경계 문구를 포함해 완성 기준 3줄을 적으세요.", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"2칸", section_title:"오해 지점 찾기 & 고치기 (v1 → v2)", field_id:"s6_misunderstand", label:"AI가 다르게 읽거나 빠뜨린 부분 수정 기록", type:"textarea", placeholder:"문제: 로그인 없이 메인 화면이 열림 (빠뜨림) -> 수정: 로그인 미입력 시 다음 단계 차단", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"3칸", section_title:"(선택) 내 구글 시트 데이터 연결하기", field_id:"s6_sheet_connect", label:"연결한 시트 이름 및 연동 결과", type:"text", placeholder:"예: 고전시어DB 시트 / A·B열 불러오기 성공 (○) (해당 없으면 '미연동')", options:"" },
+
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"최종 배포 및 접속 테스트", field_id:"s7_deploy_url", label:"최종 배포 URL (또는 30초 시연 영상 링크)", type:"text", placeholder:"https://...", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"최종 배포 및 접속 테스트", field_id:"s7_device_check", label:"타인 기기(시크릿 창/옆 사람 노트북) 접속 확인", type:"select", placeholder:"", options:"○ 정상 작동 확인 완료|△ 일부 화면 보완 필요|✕ 배포 오류로 시연 영상 대체" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_what", label:"1. 무엇을 (내 웹앱을 한 문장으로 소개)", type:"text", placeholder:"내 앱의 핵심 가치를 한 문장으로 소개하세요.", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_why", label:"2. 왜 (누가 어떤 불편을 겪어서 만들었나)", type:"textarea", placeholder:"기획 동기와 해결하려는 불편함을 적으세요.", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_how", label:"3. 어떻게 (로그인, AI 또는 시트 기능 설계 방식)", type:"textarea", placeholder:"구현한 핵심 기능과 설계 의도를 적으세요.", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_learn", label:"4. 배운 점 (오해 지점을 고치며 깨달은 한 가지)", type:"textarea", placeholder:"제작 과정에서 가장 크게 배운 점을 적으세요.", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"3칸", section_title:"시연 예시 2가지 준비하기", field_id:"s7_demo_examples", label:"① 잘 되는 예시 & ② 지식 경계를 보여주는 예시", type:"textarea", placeholder:"① 잘 되는 예시: ...\n② 경계를 보여주는 예시: ...", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"4칸", section_title:"동료 앱 체험 피드백 (쇼케이스 활동)", field_id:"s7_peer_feedback", label:"동료 2명 이상의 웹앱 체험 소감 및 피드백", type:"textarea", placeholder:"1. [제작자/앱이름] 인상 깊었던 점 / 개선할 점\n2. [제작자/앱이름] 인상 깊었던 점 / 개선할 점", options:"" }
+  ];
+
+  let schema = [];
+  let answers = {};
+  let currentSession = "4";
+  let timerInterval = null;
+  let timerSeconds = 0;
+
+  const SESSION_COLORS = { "4": "#1A73E8", "5": "#EA4335", "6": "#F9AB00", "7": "#34A853" };
+
+  // CSV Parser (handles quoted multiline values)
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (c === '"' && next === '"') { cell += '"'; i++; }
+        else if (c === '"') { inQuotes = false; }
+        else { cell += c; }
+      } else {
+        if (c === '"') { inQuotes = true; }
+        else if (c === ',') { row.push(cell.trim()); cell = ''; }
+        else if (c === '\n' || (c === '\r' && next === '\n')) {
+          if (c === '\r') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== '')) rows.push(row);
+          row = []; cell = '';
+        } else { cell += c; }
+      }
+    }
+    if (cell !== '' || row.length > 0) {
+      row.push(cell.trim());
+      if (row.some(v => v !== '')) rows.push(row);
+    }
+    const headers = rows[0];
+    return rows.slice(1).map(r => {
+      const obj = {};
+      headers.forEach((h, idx) => obj[h] = r[idx] || '');
+      return obj;
+    });
+  }
+
+  async function initApp() {
+    loadState();
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramCsv = urlParams.get('csv');
+    const savedCsv = localStorage.getItem('cms_csv_url');
+    const activeCsvUrl = paramCsv || savedCsv || DEFAULT_SHEET_CSV_URL;
+
+    if (activeCsvUrl) {
+      document.getElementById('csvUrlInput').value = activeCsvUrl;
+      try {
+        const res = await fetch(activeCsvUrl);
+        if (!res.ok) throw new Error('Fetch failed');
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+        if (parsed.length > 0 && parsed[0].session) {
+          schema = parsed;
+          const badge = document.getElementById('cmsStatusBadge');
+          badge.textContent = "● 구글 시트(CMS) 실시간 연동됨";
+          badge.classList.remove('default-mode');
+        } else {
+          schema = FALLBACK_DATA;
+        }
+      } catch (e) {
+        console.warn("CSV 로드 실패, 기본 내장 데이터로 전환합니다.", e);
+        schema = FALLBACK_DATA;
+      }
+    } else {
+      schema = FALLBACK_DATA;
+    }
+
+    renderTabs();
+    renderWorksheet();
+  }
+
+  function renderTabs() {
+    const sessions = [];
+    const seen = new Set();
+    schema.forEach(item => {
+      if (!seen.has(item.session)) {
+        seen.add(item.session);
+        sessions.push({ id: item.session, title: item.session_title });
+      }
+    });
+
+    const tabsEl = document.getElementById('sessionTabs');
+    tabsEl.innerHTML = sessions.map(s => `
+      <button class="tab-btn ${s.id === currentSession ? 'active' : ''}" data-session="${s.id}" onclick="switchSession('${s.id}')">
+        <span class="dot" style="background:${SESSION_COLORS[s.id] || '#1A73E8'}"></span>
+        <span>${s.title}</span>
+      </button>
+    `).join('');
+  }
+
+  function switchSession(sessionId) {
+    currentSession = sessionId;
+    renderTabs();
+    renderWorksheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderWorksheet() {
+    const container = document.getElementById('worksheetContainer');
+    const items = schema.filter(d => d.session === currentSession);
+
+    // Group by section_no + section_title
+    const sections = [];
+    const secMap = new Map();
+    items.forEach(item => {
+      const key = `${item.section_no}__${item.section_title}`;
+      if (!secMap.has(key)) {
+        const sec = { no: item.section_no, title: item.section_title, fields: [] };
+        secMap.set(key, sec);
+        sections.push(sec);
+      }
+      secMap.get(key).fields.push(item);
+    });
+
+    let html = '';
+
+    // 7회차 상단 90초 타이머 제공
+    if (currentSession === "7") {
+      html += `
+        <div class="timer-bar">
+          <span style="font-size:13px; font-weight:700; color:var(--g-green);">⏱ 90초 발표 연습 타이머</span>
+          <span class="timer-display" id="timerDisplay">00:00</span>
+          <button class="btn-small" onclick="toggleTimer()" id="timerToggleBtn">시작</button>
+          <button class="btn-small" onclick="resetTimer()">초기화</button>
+        </div>
+      `;
+    }
+
+    sections.forEach(sec => {
+      const color = SESSION_COLORS[currentSession] || '#1A73E8';
+      html += `
+        <div class="section-card">
+          <div class="section-header">
+            <span class="section-badge" style="background:${color}18; color:${color};">${sec.no}</span>
+            <h2 class="section-title">${sec.title}</h2>
+          </div>
+      `;
+
+      sec.fields.forEach(f => {
+        const val = answers[f.field_id] || '';
+        html += `<div class="form-group"><label class="form-label" for="${f.field_id}">${f.label}</label>`;
+        if (f.type === 'textarea') {
+          html += `<textarea class="form-control" id="${f.field_id}" placeholder="${f.placeholder.replace(/\n/g, '&#10;')}" oninput="updateAnswer('${f.field_id}', this.value)">${escapeHtml(val)}</textarea>`;
+        } else if (f.type === 'select') {
+          const opts = f.options.split('|').map(o => o.trim()).filter(Boolean);
+          html += `<select class="form-control" id="${f.field_id}" onchange="updateAnswer('${f.field_id}', this.value)">
+            <option value="">-- 선택해 주세요 --</option>
+            ${opts.map(o => `<option value="${escapeHtml(o)}" ${val === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+          </select>`;
+        } else {
+          html += `<input type="text" class="form-control" id="${f.field_id}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder)}" oninput="updateAnswer('${f.field_id}', this.value)" />`;
+        }
+        html += `</div>`;
+      });
+
+      // 4회차 2칸(Skill 지시문) 하단에 자동 조합 박스 제공
+      if (currentSession === "4" && sec.no === "2칸") {
+        html += `
+          <div class="helper-box">
+            <div class="helper-box-header">
+              <span class="helper-title">✨ Skill에 붙여넣을 통합 지시문 (자동 생성)</span>
+              <button class="btn-small" onclick="copyHelperText('skillPromptPreview')">지시문 복사</button>
+            </div>
+            <div class="helper-pre" id="skillPromptPreview">${buildSkillPrompt()}</div>
+          </div>
+        `;
+      }
+
+      // 5회차 2칸 하단에 AI Studio 첫 요청 자동 조합 박스 제공
+      if (currentSession === "5" && sec.no === "2칸") {
+        html += `
+          <div class="helper-box" style="border-left-color: var(--g-red);">
+            <div class="helper-box-header">
+              <span class="helper-title" style="color: var(--g-red);">🚀 AI Studio (Build) 첫 요청 프롬프트 (자동 생성)</span>
+              <button class="btn-small" onclick="copyHelperText('aiStudioPromptPreview')">프롬프트 복사</button>
+            </div>
+            <div class="helper-pre" id="aiStudioPromptPreview">${buildAiStudioPrompt()}</div>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function buildSkillPrompt() {
+    const role = answers['s4_skill_role'] || '[1. 역할 입력]';
+    const criteria = answers['s4_skill_criteria'] || '[2. 판단 기준 입력]';
+    const dont = answers['s4_skill_dont'] || '[3. 하지 말 것 입력]';
+    const unknown = answers['s4_skill_unknown'] || '[4. 모를 때 할 말 입력]';
+    const format = answers['s4_skill_format'] || '[5. 답 모양 입력]';
+    return `[역할]
+${role}
+
+[판단 기준]
+${criteria}
+
+[하지 말 것]
+${dont}
+
+[모를 때 규칙]
+자신이 없거나 제공된 전공 자료 범위 밖의 질문이면 반드시 "${unknown}"라고만 답해.
+
+[출력 형식]
+${format}`;
+  }
+
+  function buildAiStudioPrompt() {
+    const appName = answers['s4_app_name'] || '[4회차 앱 이름]';
+    const target = answers['s4_target'] || '[4회차 타겟 사용자]';
+    const fStart = answers['s5_flow_start'] || '[처음 화면]';
+    const fMid = answers['s5_flow_mid'] || '[중간 활동]';
+    const fEnd = answers['s5_flow_end'] || '[끝 결과]';
+    const loginType = answers['s5_login_type'] || '간단한 학번·이름 입력 로그인';
+    const aiUse = answers['s4_ai_use'] || '';
+    const isNoAi = aiUse.includes('안 넣음');
+
+    const aiInstruction = isNoAi
+      ? `AI API 호출 없이 사용자가 입력한 데이터를 깔끔하게 정리하고 브라우저/시트에 저장·조회하는 기능으로 만들어 줘.`
+      : `앱 안의 AI는 아래 Skill 지시문대로만 답하게 해 줘.
+---
+${buildSkillPrompt()}
+---`;
+
+    return `아래 기획으로 웹 앱 시제품을 만들어 줘.
+- 앱 이름: ${appName}
+- 쓸 사람: ${target}
+- 화면 흐름: ① ${fStart} → ② ${fMid} → ③ ${fEnd}
+- 로그인 기능: 처음 접속하면 [${loginType}] 화면이 먼저 나오게 해 줘. 로그인한 사용자별로 기록이 구분되어야 해.
+- 기능 설정: ${aiInstruction}
+
+코드를 바로 짜지 말고, 만들기 전에 화면 목록과 기능 목록부터 먼저 보여 줘.`;
+  }
+
+  function updateAnswer(fieldId, value) {
+    answers[fieldId] = value;
+    saveState();
+    const skillEl = document.getElementById('skillPromptPreview');
+    if (skillEl) skillEl.textContent = buildSkillPrompt();
+    const studioEl = document.getElementById('aiStudioPromptPreview');
+    if (studioEl) studioEl.textContent = buildAiStudioPrompt();
+  }
+
+  function saveState() {
+    const meta = {
+      id: document.getElementById('meta_id').value,
+      name: document.getElementById('meta_name').value,
+      major: document.getElementById('meta_major').value
+    };
+    localStorage.setItem('humanities_maker_meta', JSON.stringify(meta));
+    localStorage.setItem('humanities_maker_answers', JSON.stringify(answers));
+    const now = new Date();
+    document.getElementById('saveStatusText').textContent = `자동 저장됨 (${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')})`;
+  }
+
+  function loadState() {
+    try {
+      const meta = JSON.parse(localStorage.getItem('humanities_maker_meta') || '{}');
+      if (meta.id) document.getElementById('meta_id').value = meta.id;
+      if (meta.name) document.getElementById('meta_name').value = meta.name;
+      if (meta.major) document.getElementById('meta_major').value = meta.major;
+      answers = JSON.parse(localStorage.getItem('humanities_maker_answers') || '{}');
+    } catch (e) { answers = {}; }
+  }
+
+  function resetCurrentAnswers() {
+    if (!confirm('현재 차시에 입력한 내용을 모두 지우시겠습니까?')) return;
+    schema.filter(d => d.session === currentSession).forEach(f => delete answers[f.field_id]);
+    saveState();
+    renderWorksheet();
+  }
+
+  function copyHelperText(elId) {
+    const text = document.getElementById(elId).textContent;
+    navigator.clipboard.writeText(text).then(() => alert('클립보드에 복사되었습니다!'));
+  }
+
+  // Export clean HTML tables for Google Docs
+  async function exportToGoogleDocs() {
+    const id = document.getElementById('meta_id').value || '미입력';
+    const name = document.getElementById('meta_name').value || '미입력';
+    const major = document.getElementById('meta_major').value || '미입력';
+
+    let docHtml = `
+      <div style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #202124;">
+        <h1 style="font-size: 20pt; color: #1A73E8; border-bottom: 2px solid #1A73E8; padding-bottom: 6px;">
+          [인문대학 웹앱 메이커] 4~7회차 통합 워크시트
+        </h1>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 10pt;">
+          <tr>
+            <th style="border: 1px solid #DADCE0; background: #F8F9FA; padding: 8px; width: 15%;">학번</th>
+            <td style="border: 1px solid #DADCE0; padding: 8px; width: 18%;">${escapeHtml(id)}</td>
+            <th style="border: 1px solid #DADCE0; background: #F8F9FA; padding: 8px; width: 15%;">이름</th>
+            <td style="border: 1px solid #DADCE0; padding: 8px; width: 18%;">${escapeHtml(name)}</td>
+            <th style="border: 1px solid #DADCE0; background: #F8F9FA; padding: 8px; width: 15%;">전공</th>
+            <td style="border: 1px solid #DADCE0; padding: 8px; width: 19%;">${escapeHtml(major)}</td>
+          </tr>
+        </table>
+    `;
+
+    const sessions = [...new Set(schema.map(d => d.session))];
+    sessions.forEach(sId => {
+      const sItems = schema.filter(d => d.session === sId);
+      const sTitle = sItems[0]?.session_title || `${sId}회차`;
+      docHtml += `<h2 style="font-size: 14pt; color: #1A73E8; margin-top: 24px; margin-bottom: 8px;">${escapeHtml(sTitle)}</h2>`;
+      docHtml += `<table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 10pt;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #DADCE0; background: #E8F0FE; padding: 8px; width: 22%; text-align: left;">구분</th>
+            <th style="border: 1px solid #DADCE0; background: #E8F0FE; padding: 8px; width: 28%; text-align: left;">항목</th>
+            <th style="border: 1px solid #DADCE0; background: #E8F0FE; padding: 8px; width: 50%; text-align: left;">작성 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+      sItems.forEach(item => {
+        const ans = (answers[item.field_id] || '').replace(/\n/g, '<br>');
+        docHtml += `
+          <tr>
+            <td style="border: 1px solid #DADCE0; background: #F8F9FA; padding: 8px; font-weight: bold;">${escapeHtml(item.section_no)} · ${escapeHtml(item.section_title)}</td>
+            <td style="border: 1px solid #DADCE0; padding: 8px;">${escapeHtml(item.label)}</td>
+            <td style="border: 1px solid #DADCE0; padding: 8px;">${ans || '<span style="color:#9AA0A6;">(미작성)</span>'}</td>
+          </tr>
+        `;
+      });
+      docHtml += `</tbody></table>`;
+    });
+
+    docHtml += `</div>`;
+
+    try {
+      const blobHtml = new Blob([docHtml], { type: 'text/html' });
+      const blobText = new Blob([document.getElementById('worksheetContainer').innerText], { type: 'text/plain' });
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })]);
+      document.getElementById('exportModal').classList.add('show');
+    } catch (err) {
+      alert('클립보드 복사 권한이 차단되었습니다. 브라우저 주소창 왼쪽 권한 설정에서 클립보드를 허용해 주세요.');
+    }
+  }
+
+  // Timer functions
+  function toggleTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = '계속';
+    } else {
+      btn.textContent = '일시정지';
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const s = String(timerSeconds % 60).padStart(2, '0');
+        const disp = document.getElementById('timerDisplay');
+        if (disp) {
+          disp.textContent = `${m}:${s}`;
+          if (timerSeconds > 90) disp.style.color = '#EA4335';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerSeconds = 0;
+    const disp = document.getElementById('timerDisplay');
+    const btn = document.getElementById('timerToggleBtn');
+    if (disp) { disp.textContent = '00:00'; disp.style.color = '#34A853'; }
+    if (btn) btn.textContent = '시작';
+  }
+
+  // Config Modal
+  function openConfigModal() { document.getElementById('configModal').classList.add('show'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+  function applyCsvUrl() {
+    const url = document.getElementById('csvUrlInput').value.trim();
+    if (url) localStorage.setItem('cms_csv_url', url);
+    else localStorage.removeItem('cms_csv_url');
+    location.reload();
+  }
+  function clearCsvUrl() {
+    localStorage.removeItem('cms_csv_url');
+    document.getElementById('csvUrlInput').value = '';
+    location.reload();
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  initApp();
+</script>
+</body>
+</html>
