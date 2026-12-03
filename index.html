@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>인문대학 웹앱 메이커 워크시트 (4~7회차)</title>
+  <title>인문대학 웹앱 메이커 워크시트 (1~7회차)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +18,9 @@
       --g-yellow-bg: #FEF7E0;
       --g-green: #34A853;
       --g-green-bg: #E6F4EA;
+      --g-teal: #00897B;
+      --g-purple: #8430CE;
+      --g-indigo: #3F51B5;
       --text-main: #202124;
       --text-sub: #5F6368;
       --border: #DADCE0;
@@ -133,7 +136,7 @@
       border-bottom: 1px solid var(--border);
     }
     .tab-btn {
-      padding: 12px 18px;
+      padding: 12px 16px;
       border: none;
       background: transparent;
       font-family: inherit;
@@ -149,6 +152,9 @@
       gap: 8px;
     }
     .tab-btn:hover { color: var(--text-main); background: var(--bg-card); border-radius: 8px 8px 0 0; }
+    .tab-btn.active[data-session="1"] { color: var(--g-teal); border-bottom-color: var(--g-teal); }
+    .tab-btn.active[data-session="2"] { color: var(--g-purple); border-bottom-color: var(--g-purple); }
+    .tab-btn.active[data-session="3"] { color: var(--g-indigo); border-bottom-color: var(--g-indigo); }
     .tab-btn.active[data-session="4"] { color: var(--g-blue); border-bottom-color: var(--g-blue); }
     .tab-btn.active[data-session="5"] { color: var(--g-red); border-bottom-color: var(--g-red); }
     .tab-btn.active[data-session="6"] { color: #B06000; border-bottom-color: var(--g-yellow); }
@@ -234,6 +240,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .helper-title {
       font-size: 13px;
@@ -450,61 +458,85 @@
 
 <script>
   // =========================================================================
-  // [교수자 설정 영역] 아래 DEFAULT_SHEET_CSV_URL에 구글 시트 '웹에 게시(CSV)' 링크를
-  // 붙여넣어 두시면, 학생들이 별도 설정 없이 접속 즉시 선생님 시트 내용을 불러옵니다.
+  // [교수자 설정 영역] 구글 시트 '웹에 게시(CSV)' 링크
   // =========================================================================
   const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQLbnidElp_0q-H9yq95CNFBGnJ5bNLYR868DcUjoyXUMTUim_QT6KBp_M0G_oYaCiX-gVHEGN7RLvd/pub?output=csv";
 
-  // 기본 내장 데이터 (구글 시트 미연결 시에도 100% 동일하게 작동)
+  // 기본 내장 데이터 (구글 시트 미연결 시에도 1~7회차 작동)
   const FALLBACK_DATA = [
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_app_name", label:"내 앱 이름", type:"text", placeholder:"예: 고전 시어 탐험기", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_target", label:"1. 누가 쓰나 (타겟)", type:"text", placeholder:"예: 한자어와 옛말 풀이가 막막한 국문과 1학년", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_pain", label:"2. 어떤 불편을 겪나", type:"textarea", placeholder:"예: 원문 읽을 때 일일이 사전을 찾느라 독서 흐름이 끊김", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_ai_role", label:"3. 앱(또는 AI)이 할 일", type:"textarea", placeholder:"예: 문장을 넣으면 현대어 풀이와 핵심 배경지식을 표로 정리해 줌", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_human_role", label:"4. 내가 판단할 일", type:"text", placeholder:"예: 작품의 최종 문학적 해석과 감상은 사용자가 직접 내림", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"1칸", section_title:"미션 브리프 (내 아이디어 뼈대 잡기)", field_id:"s4_ai_use", label:"5. AI 기능 포함 여부", type:"select", placeholder:"", options:"AI 기능 넣음 (5회차 AI Studio 활용)|AI 기능 안 넣음 (데이터 기록·아카이브 중심)" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_role", label:"1. 역할", type:"textarea", placeholder:"너는 [누구]가 [언제] [무엇]을 하도록 돕는 전문가야.", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_criteria", label:"2. 판단 기준", type:"textarea", placeholder:"[무엇]을 보고 판단해. 기준은 아래와 같아. (기준 3~5개)", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_dont", label:"3. 하지 말 것", type:"textarea", placeholder:"[내가 판단할 일]은 네가 정하지 마. 넘으면 안 되는 선을 적어 주세요.", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_unknown", label:"4. 모를 때 할 말", type:"text", placeholder:"예: 제가 가진 전공 자료 범위 밖의 내용이라 정확한 답변이 어렵습니다.", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"2칸", section_title:"내 Skill 지시문 & 작동 규칙 작성하기", field_id:"s4_skill_format", label:"5. 답 모양", type:"text", placeholder:"예: 3줄 요약 후 핵심 단어 비교표로 출력", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"3칸", section_title:"Skill로 먼저 테스트하기 (길들이기)", field_id:"s4_test_log", label:"예상 질문 5개 테스트 및 지시문 수정 기록", type:"textarea", placeholder:"질문 1: ... -> 결과(○/△/✕) -> 고친 지시문 문장", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"4칸", section_title:"지식 경계 카드 (환각 방지 안전장치)", field_id:"s4_know", label:"아는 것 (답할 수 있는 범위)", type:"textarea", placeholder:"예: 내가 입력한 20세기 한국 현대시 20편의 시어와 배경", options:"" },
-    { session:"4", session_title:"4회차 · 기획 & Skill 설계", section_no:"4칸", section_title:"지식 경계 카드 (환각 방지 안전장치)", field_id:"s4_dont_know", label:"모르는 것 (범위 밖의 질문)", type:"textarea", placeholder:"예: 2000년대 이후 최신 유행어, 자료에 없는 작가의 사생활", options:"" },
+    { session:"1", session_title:"1회차 · 전공 탐색과 기회 발굴", section_no:"1칸", section_title:"나만 가진 재료 & 불편한 장면", field_id:"s1_my_materials", label:"나만 가진 재료 3칸 (전공·학년 / 아는 것 / 주변 사람)", type:"textarea", placeholder:"전공·학년: 예) 국어국문학과 2학년\n아는 것: 수업·알바·동아리 경험\n주변 사람: 도움을 주고 싶은 대상", options:"" },
+    { session:"1", session_title:"1회차 · 전공 탐색과 기회 발굴", section_no:"1칸", section_title:"나만 가진 재료 & 불편한 장면", field_id:"s1_pain_points", label:"일상·전공에서 불편했던 장면 3~5가지", type:"textarea", placeholder:"예: 1. 수강신청 때 전공필수·교양 학점 계산이 매번 헷갈림 / 2. 과제 참고문헌 APA 형식 맞추기 번거로움", options:"" },
+    { session:"1", session_title:"1회차 · 전공 탐색과 기회 발굴", section_no:"2칸", section_title:"AI 실수 잡기 & 아이디어 5개", field_id:"s1_ai_mistakes", label:"전공자의 눈으로 잡은 AI 실수 3건 (틀림 · 빠짐 · 얕음)", type:"textarea", placeholder:"틀림: 사실이나 연도·작품명이 다름\n빠짐: 전공 핵심 개념 누락\n얕음: 대학 전공 수준보다 얕은 설명", options:"" },
+    { session:"1", session_title:"1회차 · 전공 탐색과 기회 발굴", section_no:"2칸", section_title:"AI 실수 잡기 & 아이디어 5개", field_id:"s1_top5_ideas", label:"후보 아이디어 5개 정리", type:"textarea", placeholder:"1. / 2. / 3. / 4. / 5.", options:"" },
 
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"1칸", section_title:"사용자 흐름 3칸 (화면 설계)", field_id:"s5_flow_start", label:"처음 (진입/로그인)", type:"text", placeholder:"예: 학번과 이름을 입력해 로그인한다.", options:"" },
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"1칸", section_title:"사용자 흐름 3칸 (화면 설계)", field_id:"s5_flow_mid", label:"중간 (핵심 활동)", type:"text", placeholder:"예: 분석할 문장을 입력하고 '분석하기' 버튼을 누른다.", options:"" },
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"1칸", section_title:"사용자 흐름 3칸 (화면 설계)", field_id:"s5_flow_end", label:"끝 (결과/저장)", type:"text", placeholder:"예: 결과 카드를 확인하고 내 기록함에 저장한다.", options:"" },
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"2칸", section_title:"AI Studio 첫 요청 & 로그인 구현하기", field_id:"s5_login_type", label:"로그인 구현 방식 선택", type:"select", placeholder:"", options:"간단한 학번·이름(또는 PIN) 입력 로그인|구글 계정 로그인(OAuth)" },
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"2칸", section_title:"AI Studio 첫 요청 & 로그인 구현하기", field_id:"s5_ai_plan", label:"AI Studio가 제안한 화면/기능 목록 요약", type:"textarea", placeholder:"Build에서 생성 전 보여준 화면 목록과 기능 목록을 요약해 적으세요.", options:"" },
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"2칸", section_title:"AI Studio 첫 요청 & 로그인 구현하기", field_id:"s5_ai_diff", label:"내 의도와 달라 수정 요청한 부분", type:"textarea", placeholder:"예: 로그인 화면이 생략되어 접속 직후 로그인 창이 먼저 뜨도록 수정함", options:"" },
-    { session:"5", session_title:"5회차 · AI Studio & 로그인", section_no:"3칸", section_title:"고친 기록 (바이브 코딩 실습)", field_id:"s5_vibe_log", label:"한 번에 한 가지씩 콕 집어 수정한 기록", type:"textarea", placeholder:"1. 상단에 'OOO님 환영합니다' 문구와 로그아웃 버튼 추가 (○)", options:"" },
+    { session:"2", session_title:"2회차 · 아이디어 공방과 선택", section_no:"1칸", section_title:"사고 파트너 4가지 검증", field_id:"s2_ai_partners", label:"AI 사고 파트너 4가지(넓히는·사용자·반대하는·따져 보는 AI) 핵심 피드백", type:"textarea", placeholder:"넓히는 AI: \n사용자 AI: \n반대하는 AI(실패 이유): \n따져 보는 AI(확인 방법):", options:"" },
+    { session:"2", session_title:"2회차 · 아이디어 공방과 선택", section_no:"2칸", section_title:"최종 선택 & AX 미션 브리프", field_id:"s2_final_choice", label:"6가지 기준으로 고른 최종 아이디어 1개와 선택 이유", type:"text", placeholder:"예: 인문대 신입생 졸업요건 안내 앱", options:"" },
+    { session:"2", session_title:"2회차 · 아이디어 공방과 선택", section_no:"2칸", section_title:"최종 선택 & AX 미션 브리프", field_id:"s2_mission_brief", label:"AX 미션 브리프 6칸 (누가 / 불편함 / AI 할 일 / 내가 판단할 일 / 핵심 기능 1개 / 성공 기준)", type:"textarea", placeholder:"1. 누가 쓰나: \n2. 무엇이 불편한가: \n3. AI가 할 일: \n4. 내가 판단할 일: \n5. 꼭 필요한 기능 1개: \n6. 잘 됐다는 기준:", options:"" },
 
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_bg", label:"1. 배경 (왜 이 앱이 필요한지 2~3줄)", type:"textarea", placeholder:"기획 배경과 인문학적 문제의식을 2~3줄로 정리하세요.", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_user", label:"2. 사용자 (누가, 언제, 어디서 쓰나)", type:"text", placeholder:"예: 전공 수업 발표를 준비하는 인문대 학부생", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_func", label:"4. 핵심 기능 (딱 1개, 입력과 출력을 구체적으로)", type:"textarea", placeholder:"예: 원문 텍스트를 입력하면 핵심 개념 3가지와 시대적 배경 카드를 출력함", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_nogo", label:"6. 하지 않을 것 (이번에 안 만들 기능)", type:"text", placeholder:"예: 결제 기능, 타인과의 실시간 채팅, 복잡한 회원가입", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"내 웹앱 설계서 (PRD v1) 작성하기", field_id:"s6_prd_done", label:"7. 완료 조건 ('이렇게 되면 완성이다' 기준 3줄)", type:"textarea", placeholder:"지식 경계 문구를 포함해 완성 기준 3줄을 적으세요.", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"2칸", section_title:"오해 지점 찾기 & 고치기 (v1 → v2)", field_id:"s6_misunderstand", label:"AI가 다르게 읽거나 빠뜨린 부분 수정 기록", type:"textarea", placeholder:"문제: 로그인 없이 메인 화면이 열림 (빠뜨림) -> 수정: 로그인 미입력 시 다음 단계 차단", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"3칸", section_title:"(선택) 내 구글 시트 데이터 연결하기", field_id:"s6_sheet_connect", label:"연결한 시트 이름 및 연동 결과", type:"text", placeholder:"예: 고전시어DB 시트 / A·B열 불러오기 성공 (○) (해당 없으면 '미연동')", options:"" },
+    { session:"3", session_title:"3회차 · 지시문 설계 & 시트 웹앱", section_no:"1칸", section_title:"좋은 지시문 4칸 초안", field_id:"s3_prompt_draft", label:"좋은 지시문 4칸 초안 (역할 · 판단 기준 · 하지 말 것 · 모를 때 할 말 + 답 모양)", type:"textarea", placeholder:"1. 역할: \n2. 판단 기준: \n3. 하지 말 것: \n4. 모를 때 할 말: \n+ 답 모양:", options:"" },
+    { session:"3", session_title:"3회차 · 지시문 설계 & 시트 웹앱", section_no:"2칸", section_title:"구글 시트 + Apps Script 웹앱 배포", field_id:"s3_sheet_webapp_url", label:"3회차에 배포한 구글 시트 · Apps Script 웹앱 URL", type:"text", placeholder:"https://script.google.com/macros/s/.../exec", options:"" },
+    { session:"3", session_title:"3회차 · 지시문 설계 & 시트 웹앱", section_no:"2칸", section_title:"구글 시트 + Apps Script 웹앱 배포", field_id:"s3_deploy_note", label:"배포 과정에서 배운 점 및 시트 연동 아이디어", type:"textarea", placeholder:"예: 수정 후에는 반드시 [배포 관리 → 새 버전]으로 재배포해야 반영됨.", options:"" },
 
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"최종 배포 및 접속 테스트", field_id:"s7_deploy_url", label:"최종 배포 URL (또는 30초 시연 영상 링크)", type:"text", placeholder:"https://...", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"최종 배포 및 접속 테스트", field_id:"s7_device_check", label:"타인 기기(시크릿 창/옆 사람 노트북) 접속 확인", type:"select", placeholder:"", options:"○ 정상 작동 확인 완료|△ 일부 화면 보완 필요|✕ 배포 오류로 시연 영상 대체" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_what", label:"1. 무엇을 (내 웹앱을 한 문장으로 소개)", type:"text", placeholder:"내 앱의 핵심 가치를 한 문장으로 소개하세요.", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_why", label:"2. 왜 (누가 어떤 불편을 겪어서 만들었나)", type:"textarea", placeholder:"기획 동기와 해결하려는 불편함을 적으세요.", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_how", label:"3. 어떻게 (로그인, AI 또는 시트 기능 설계 방식)", type:"textarea", placeholder:"구현한 핵심 기능과 설계 의도를 적으세요.", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"2칸", section_title:"90초 쇼케이스 발표 대본", field_id:"s7_pitch_learn", label:"4. 배운 점 (오해 지점을 고치며 깨달은 한 가지)", type:"textarea", placeholder:"제작 과정에서 가장 크게 배운 점을 적으세요.", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"3칸", section_title:"시연 예시 2가지 준비하기", field_id:"s7_demo_examples", label:"① 잘 되는 예시 & ② 지식 경계를 보여주는 예시", type:"textarea", placeholder:"① 잘 되는 예시: ...\n② 경계를 보여주는 예시: ...", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"4칸", section_title:"동료 앱 체험 피드백 (쇼케이스 활동)", field_id:"s7_peer_feedback", label:"동료 2명 이상의 웹앱 체험 소감 및 피드백", type:"textarea", placeholder:"1. [제작자/앱이름] 인상 깊었던 점 / 개선할 점\n2. [제작자/앱이름] 인상 깊었던 점 / 개선할 점", options:"" }
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"1칸", section_title:"미션 브리프 & 자료 지도", field_id:"s4_app_goal", label:"내 웹앱의 한 줄 목표와 주 사용자", type:"text", placeholder:"예: 인문대 신입생을 위한 전공별 졸업요건 및 추천 교양 안내 웹앱", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"1칸", section_title:"미션 브리프 & 자료 지도", field_id:"s4_ai_mode", label:"내 웹앱의 AI 활용 방식 선택", type:"select", placeholder:"", options:"AI 생성·분석형 (Skill 지시문과 검증 자료로 답변 생성)|데이터 기록·아카이브형 (AI는 기획·코딩 조교로만 활용)" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"1칸", section_title:"미션 브리프 & 자료 지도", field_id:"s4_core_sources", label:"핵심 자료 (내 AI가 꼭 따라야 할 기준표·PDF·논문 + APA 출처)", type:"textarea", placeholder:"예: 1. 2026 인문대학 학사안내 가이드(강사 제공 PDF)", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"1칸", section_title:"미션 브리프 & 자료 지도", field_id:"s4_sub_sources", label:"보조 자료 및 제외 자료 (참고 기사 및 저작권·개인정보로 제외한 자료)", type:"textarea", placeholder:"보조: 교내 신문 기사 링크\n제외: 출처 불명 블로그 캡처, 개인정보 포함 명단", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"2칸", section_title:"Gemini Notebook 원문 대조표", field_id:"s4_verify_1", label:"검증 1 (핵심 개념 질문 → 답 요약 → 원문 번호 대조 판정)", type:"textarea", placeholder:"질문: / 답 요약: / 원문 번호 확인: / 판정(정확·왜곡·근거 부족) 및 이유:", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"2칸", section_title:"Gemini Notebook 원문 대조표", field_id:"s4_verify_2", label:"검증 2 (비교·기준 질문 → 답 요약 → 원문 번호 대조 판정)", type:"textarea", placeholder:"질문: / 답 요약: / 원문 번호 확인: / 판정(정확·왜곡·근거 부족) 및 이유:", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"2칸", section_title:"Gemini Notebook 원문 대조표", field_id:"s4_verify_3", label:"검증 3 (자료 밖 한계 질문: '이 자료들로 답할 수 없는 질문은?')", type:"textarea", placeholder:"질문: 이 자료들로 답할 수 없는 질문은 뭐야?\nAI가 밝힌 한계 영역:", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"3칸", section_title:"AI 가드레일 카드 (앱 오류·헛소리 방지선)", field_id:"s4_guard_allow", label:"앱의 전문 영역 (자료 근거로 정확히 답해야 하는 질문 3가지)", type:"textarea", placeholder:"예: 1. 국어국문학과 전공필수 학점 기준\n2. 복수전공 신청 기간 및 절차", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"3칸", section_title:"AI 가드레일 카드 (앱 오류·헛소리 방지선)", field_id:"s4_guard_block", label:"앱의 금지 영역 (자료에 없거나 목적을 벗어나 거절해야 할 질문 3가지)", type:"textarea", placeholder:"예: 1. 등록금 대출 이자율 계산\n2. 타 단과대학(공대) 졸업요건", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"3칸", section_title:"AI 가드레일 카드 (앱 오류·헛소리 방지선)", field_id:"s4_guard_fallback", label:"거절 시 앱 화면에 띄울 표준 안내 멘트 (Skill 4번 칸에 활용)", type:"text", placeholder:"죄송합니다. 현재 제공된 전공 안내 자료 범위 밖의 질문입니다. 학과 사무실에 문의해 주세요.", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"4칸", section_title:"Gemini Skill 좋은 지시문 5요소", field_id:"s4_skill_name", label:"나만의 Skill 호출 이름 (@Skill이름)", type:"text", placeholder:"예: @인문대_학사조교", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"4칸", section_title:"Gemini Skill 좋은 지시문 5요소", field_id:"s4_skill_role", label:"1. 역할 (누구에게 어떤 톤으로 답하는 전문가인가)", type:"text", placeholder:"예: 너는 인문대 학생들의 수강신청과 졸업요건을 친절하고 정확하게 안내하는 학사 조교야.", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"4칸", section_title:"Gemini Skill 좋은 지시문 5요소", field_id:"s4_skill_criteria", label:"2. 판단 기준 (반드시 근거로 삼을 핵심 자료와 분석 기준)", type:"textarea", placeholder:"예: 반드시 업로드된 '2026 인문대 학사안내 PDF'의 기준표만 근거로 삼아 판정해.", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"4칸", section_title:"Gemini Skill 좋은 지시문 5요소", field_id:"s4_skill_dont", label:"3. 하지 말 것 (추측, 과장, 저작권·개인정보 위반 금지 규칙)", type:"textarea", placeholder:"예: 자료에 없는 학칙을 추측해서 지어내지 마. 개인정보를 요구하지 마.", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"4칸", section_title:"Gemini Skill 좋은 지시문 5요소", field_id:"s4_skill_format", label:"5. 답 모양 (웹앱 화면에 출력될 깔끔한 형식)", type:"text", placeholder:"예: [핵심 요약 1줄] → [세부 기준 표] → [주의사항 2가지]", options:"" },
+    { session:"4", session_title:"4회차 · 웹앱의 두뇌 만들기", section_no:"4칸", section_title:"Gemini Skill 좋은 지시문 5요소", field_id:"s4_skill_test", label:"Skill 길들이기 테스트 결과 (정상 질문 1건 + 가드레일 거절 질문 1건)", type:"textarea", placeholder:"정상 질문 테스트: 통과 여부 및 수정점\n가드레일 테스트: 거절 멘트 정상 출력 여부", options:"" },
+
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"1칸", section_title:"내 웹앱 사용자 흐름 3칸", field_id:"s5_flow_start", label:"처음 (접속했을 때 보이는 첫 화면과 사용자가 입력할 것)", type:"text", placeholder:"예: 내 전공을 선택하고 궁금한 졸업요건 질문을 입력창에 적는다.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"1칸", section_title:"내 웹앱 사용자 흐름 3칸", field_id:"s5_flow_mid", label:"중간 (버튼을 눌렀을 때 앱·AI가 처리하는 핵심 기능 1가지)", type:"text", placeholder:"예: '진단하기' 버튼을 누르면 4회차 검증 자료를 근거로 이수 기준을 분석한다.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"1칸", section_title:"내 웹앱 사용자 흐름 3칸", field_id:"s5_flow_end", label:"끝 (결과가 화면에 나오는 모양과 저장·복사 등 다음 행동)", type:"text", placeholder:"예: [한 줄 결론 + 기준표] 카드로 결과가 뜨고 '결과 복사' 버튼으로 저장한다.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"2칸", section_title:"AI Studio 첫 요청 & 1차 빌드", field_id:"s5_ai_feature", label:"내 앱에 넣을 핵심 AI 기능 1가지 선택", type:"select", placeholder:"", options:"텍스트 분석·답변 (4회차 Skill 이식)|이미지 생성·시각화|웹 검색 연동|AI 기능 없음 (아카이브·기록형)" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"2칸", section_title:"AI Studio 첫 요청 & 1차 빌드", field_id:"s5_first_prompt", label:"AI Studio(Build) 첫 요청 프롬프트 (4회차 지시문·지식 텍스트·오류 방지 문구 포함)", type:"textarea", placeholder:"4회차 지시문과 노트북에서 뽑은 핵심 지식, 오류 방지 문구를 합쳐 적어 보세요.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"2칸", section_title:"AI Studio 첫 요청 & 1차 빌드", field_id:"s5_plan_check", label:"Plan 모드 계획 확인 (만들기 전 AI 계획에서 고치거나 추가한 점)", type:"text", placeholder:"예: 불필요한 메뉴를 빼고 핵심 입력창이 첫 화면에 바로 보이게 수정함.", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"3칸", section_title:"바이브 코딩 수정 & 로그인 추가", field_id:"s5_auth_type", label:"로그인 기능 추가 여부 선택 (1차 빌드 성공 후 2차 수정으로 추가)", type:"select", placeholder:"", options:"로그인 없음 (바로 사용)|간단한 학번·이름·PIN 입력 로그인 (추천)|구글 OAuth 로그인" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"3칸", section_title:"바이브 코딩 수정 & 로그인 추가", field_id:"s5_vibe_log", label:"바이브 코딩 수정 기록 (문제점 → 고쳐달라고 보낸 요청 2~3회)", type:"textarea", placeholder:"1차 수정: \n2차 수정: \n3차 수정: ", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"4칸", section_title:"자기 점검 & 6회차 준비", field_id:"s5_self_check", label:"처음 쓰는 사람처럼 눌러 본 점검 (헷갈린 곳 · 엉뚱한 답 · 오류)", type:"textarea", placeholder:"헷갈린 곳: \n엉뚱한 답(가드레일): \n오류·깨짐:", options:"" },
+    { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"4칸", section_title:"자기 점검 & 6회차 준비", field_id:"s5_keep_drop", label:"꼭 살릴 핵심 기능 1가지와 과감히 뺄 기능 1가지", type:"textarea", placeholder:"꼭 살릴 핵심 기능 1가지: \n과감히 뺄 기능 1가지:", options:"" },
+
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"PRD v1 → v2 고도화", field_id:"s6_prd_core", label:"PRD 핵심 7요소 요약 (목표·대상·화면·데이터·AI규칙·가드레일·성공기준)", type:"textarea", placeholder:"작성 내용을 정리하세요.", options:"" },
+    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"PRD v1 → v2 고도화", field_id:"s6_bug_fix", label:"AI 오해 지점(빠뜨림·지어냄·다르게 읽음) 발견 및 v2 수정 내역", type:"textarea", placeholder:"발견한 오해 지점과 수정 프롬프트를 기록하세요.", options:"" },
+
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"배포 링크 및 시연 준비", field_id:"s7_deploy_url", label:"최종 배포 URL (또는 30초 시연 영상 링크)", type:"text", placeholder:"https://...", options:"" },
+    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"배포 링크 및 시연 준비", field_id:"s7_script", label:"90초 쇼케이스 발표 대본 & 시연 예시 2가지 (정상 사례 / 가드레일 사례)", type:"textarea", placeholder:"발표 대본과 두 가지 시연 시나리오를 작성하세요.", options:"" }
   ];
 
   let schema = [];
   let answers = {};
-  let currentSession = "4";
+  let currentSession = "1";
   let timerInterval = null;
   let timerSeconds = 0;
 
-  const SESSION_COLORS = { "4": "#1A73E8", "5": "#EA4335", "6": "#F9AB00", "7": "#34A853" };
+  const SESSION_COLORS = {
+    "1": "#00897B",
+    "2": "#8430CE",
+    "3": "#3F51B5",
+    "4": "#1A73E8",
+    "5": "#EA4335",
+    "6": "#F9AB00",
+    "7": "#34A853"
+  };
+
+  // URL의 ?session=N 또는 #sN에서 요청된 회차 번호 추출
+  function getRequestedSession() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramSession = urlParams.get('session');
+    if (paramSession) return String(paramSession).trim();
+    const hashMatch = window.location.hash.match(/^#s?(\d+)$/i);
+    if (hashMatch) return hashMatch[1];
+    return null;
+  }
 
   // CSV Parser (handles quoted multiline values)
   function parseCSV(text) {
@@ -531,7 +563,7 @@
       row.push(cell.trim());
       if (row.some(v => v !== '')) rows.push(row);
     }
-    const headers = rows[0];
+    const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
     return rows.slice(1).map(r => {
       const obj = {};
       headers.forEach((h, idx) => obj[h] = r[idx] || '');
@@ -569,6 +601,19 @@
       schema = FALLBACK_DATA;
     }
 
+    // 요청된 회차(?session=N 또는 #sN)가 시트에 존재하면 그 회차를 첫 화면으로 설정
+    const availableSessions = [...new Set(schema.map(d => String(d.session).trim()))];
+    const requested = getRequestedSession();
+    const lastSaved = localStorage.getItem('humanities_maker_last_session');
+
+    if (requested && availableSessions.includes(requested)) {
+      currentSession = requested;
+    } else if (lastSaved && availableSessions.includes(lastSaved)) {
+      currentSession = lastSaved;
+    } else if (availableSessions.length > 0) {
+      currentSession = availableSessions[0];
+    }
+
     renderTabs();
     renderWorksheet();
   }
@@ -577,9 +622,10 @@
     const sessions = [];
     const seen = new Set();
     schema.forEach(item => {
-      if (!seen.has(item.session)) {
-        seen.add(item.session);
-        sessions.push({ id: item.session, title: item.session_title });
+      const sId = String(item.session).trim();
+      if (!seen.has(sId)) {
+        seen.add(sId);
+        sessions.push({ id: sId, title: item.session_title });
       }
     });
 
@@ -593,7 +639,14 @@
   }
 
   function switchSession(sessionId) {
-    currentSession = sessionId;
+    currentSession = String(sessionId).trim();
+    localStorage.setItem('humanities_maker_last_session', currentSession);
+
+    // 주소창에 현재 회차 반영 (기존 csv 파라미터가 있으면 유지)
+    const urlParams = new URLSearchParams(window.location.search);
+    urlParams.set('session', currentSession);
+    history.replaceState(null, '', `?${urlParams.toString()}#s${currentSession}`);
+
     renderTabs();
     renderWorksheet();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -601,9 +654,8 @@
 
   function renderWorksheet() {
     const container = document.getElementById('worksheetContainer');
-    const items = schema.filter(d => d.session === currentSession);
+    const items = schema.filter(d => String(d.session).trim() === currentSession);
 
-    // Group by section_no + section_title
     const sections = [];
     const secMap = new Map();
     items.forEach(item => {
@@ -644,7 +696,7 @@
         const val = answers[f.field_id] || '';
         html += `<div class="form-group"><label class="form-label" for="${f.field_id}">${f.label}</label>`;
         if (f.type === 'textarea') {
-          html += `<textarea class="form-control" id="${f.field_id}" placeholder="${f.placeholder.replace(/\n/g, '&#10;')}" oninput="updateAnswer('${f.field_id}', this.value)">${escapeHtml(val)}</textarea>`;
+          html += `<textarea class="form-control" id="${f.field_id}" placeholder="${escapeHtml(f.placeholder).replace(/\n/g, '&#10;')}" oninput="updateAnswer('${f.field_id}', this.value)">${escapeHtml(val)}</textarea>`;
         } else if (f.type === 'select') {
           const opts = f.options.split('|').map(o => o.trim()).filter(Boolean);
           html += `<select class="form-control" id="${f.field_id}" onchange="updateAnswer('${f.field_id}', this.value)">
@@ -657,15 +709,15 @@
         html += `</div>`;
       });
 
-      // 4회차 2칸(Skill 지시문) 하단에 자동 조합 박스 제공
-      if (currentSession === "4" && sec.no === "2칸") {
+      // 4회차: s4_skill_role이 포함된 섹션(4칸 또는 2칸) 하단에 Skill 자동 조합 박스 제공
+      if (currentSession === "4" && sec.fields.some(f => f.field_id === 's4_skill_role')) {
         html += `
           <div class="helper-box">
             <div class="helper-box-header">
               <span class="helper-title">✨ Skill에 붙여넣을 통합 지시문 (자동 생성)</span>
               <button class="btn-small" onclick="copyHelperText('skillPromptPreview')">지시문 복사</button>
             </div>
-            <div class="helper-pre" id="skillPromptPreview">${buildSkillPrompt()}</div>
+            <div class="helper-pre" id="skillPromptPreview">${escapeHtml(buildSkillPrompt())}</div>
           </div>
         `;
       }
@@ -678,7 +730,7 @@
               <span class="helper-title" style="color: var(--g-red);">🚀 AI Studio (Build) 첫 요청 프롬프트 (자동 생성)</span>
               <button class="btn-small" onclick="copyHelperText('aiStudioPromptPreview')">프롬프트 복사</button>
             </div>
-            <div class="helper-pre" id="aiStudioPromptPreview">${buildAiStudioPrompt()}</div>
+            <div class="helper-pre" id="aiStudioPromptPreview">${escapeHtml(buildAiStudioPrompt())}</div>
           </div>
         `;
       }
@@ -690,12 +742,13 @@
   }
 
   function buildSkillPrompt() {
+    const skillName = answers['s4_skill_name'] ? `[호출 이름] ${answers['s4_skill_name']}\n\n` : '';
     const role = answers['s4_skill_role'] || '[1. 역할 입력]';
     const criteria = answers['s4_skill_criteria'] || '[2. 판단 기준 입력]';
     const dont = answers['s4_skill_dont'] || '[3. 하지 말 것 입력]';
-    const unknown = answers['s4_skill_unknown'] || '[4. 모를 때 할 말 입력]';
+    const unknown = answers['s4_guard_fallback'] || answers['s4_skill_unknown'] || '[3칸 거절 시 표준 안내 멘트 입력]';
     const format = answers['s4_skill_format'] || '[5. 답 모양 입력]';
-    return `[역할]
+    return `${skillName}[역할]
 ${role}
 
 [판단 기준]
@@ -712,27 +765,24 @@ ${format}`;
   }
 
   function buildAiStudioPrompt() {
-    const appName = answers['s4_app_name'] || '[4회차 앱 이름]';
-    const target = answers['s4_target'] || '[4회차 타겟 사용자]';
+    const appGoal = answers['s4_app_goal'] || answers['s4_app_name'] || '[4회차 앱 목표/이름]';
     const fStart = answers['s5_flow_start'] || '[처음 화면]';
     const fMid = answers['s5_flow_mid'] || '[중간 활동]';
     const fEnd = answers['s5_flow_end'] || '[끝 결과]';
-    const loginType = answers['s5_login_type'] || '간단한 학번·이름 입력 로그인';
-    const aiUse = answers['s4_ai_use'] || '';
-    const isNoAi = aiUse.includes('안 넣음');
+    const aiMode = answers['s5_ai_feature'] || answers['s4_ai_mode'] || answers['s4_ai_use'] || '';
+    const isNoAi = aiMode.includes('없음') || aiMode.includes('안 넣음') || aiMode.includes('아카이브');
 
     const aiInstruction = isNoAi
       ? `AI API 호출 없이 사용자가 입력한 데이터를 깔끔하게 정리하고 브라우저/시트에 저장·조회하는 기능으로 만들어 줘.`
       : `앱 안의 AI는 아래 Skill 지시문대로만 답하게 해 줘.
 ---
 ${buildSkillPrompt()}
----`;
+---
+추가 조건: AI 응답을 불러오는 동안 로딩 표시를 보여주고, 요청 한도 초과 등 오류가 발생하면 화면이 멈추지 말고 "잠시 후 다시 시도해 주세요" 안내 메시지를 띄워 줘.`;
 
     return `아래 기획으로 웹 앱 시제품을 만들어 줘.
-- 앱 이름: ${appName}
-- 쓸 사람: ${target}
+- 앱 목표 및 대상: ${appGoal}
 - 화면 흐름: ① ${fStart} → ② ${fMid} → ③ ${fEnd}
-- 로그인 기능: 처음 접속하면 [${loginType}] 화면이 먼저 나오게 해 줘. 로그인한 사용자별로 기록이 구분되어야 해.
 - 기능 설정: ${aiInstruction}
 
 코드를 바로 짜지 말고, 만들기 전에 화면 목록과 기능 목록부터 먼저 보여 줘.`;
@@ -771,7 +821,7 @@ ${buildSkillPrompt()}
 
   function resetCurrentAnswers() {
     if (!confirm('현재 차시에 입력한 내용을 모두 지우시겠습니까?')) return;
-    schema.filter(d => d.session === currentSession).forEach(f => delete answers[f.field_id]);
+    schema.filter(d => String(d.session).trim() === currentSession).forEach(f => delete answers[f.field_id]);
     saveState();
     renderWorksheet();
   }
@@ -790,7 +840,7 @@ ${buildSkillPrompt()}
     let docHtml = `
       <div style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #202124;">
         <h1 style="font-size: 20pt; color: #1A73E8; border-bottom: 2px solid #1A73E8; padding-bottom: 6px;">
-          [인문대학 웹앱 메이커] 4~7회차 통합 워크시트
+          [인문대학 웹앱 메이커] 1~7회차 통합 워크시트
         </h1>
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 10pt;">
           <tr>
@@ -804,9 +854,9 @@ ${buildSkillPrompt()}
         </table>
     `;
 
-    const sessions = [...new Set(schema.map(d => d.session))];
+    const sessions = [...new Set(schema.map(d => String(d.session).trim()))];
     sessions.forEach(sId => {
-      const sItems = schema.filter(d => d.session === sId);
+      const sItems = schema.filter(d => String(d.session).trim() === sId);
       const sTitle = sItems[0]?.session_title || `${sId}회차`;
       docHtml += `<h2 style="font-size: 14pt; color: #1A73E8; margin-top: 24px; margin-bottom: 8px;">${escapeHtml(sTitle)}</h2>`;
       docHtml += `<table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 10pt;">
@@ -820,7 +870,7 @@ ${buildSkillPrompt()}
         <tbody>
       `;
       sItems.forEach(item => {
-        const ans = (answers[item.field_id] || '').replace(/\n/g, '<br>');
+        const ans = escapeHtml(answers[item.field_id] || '').replace(/\n/g, '<br>');
         docHtml += `
           <tr>
             <td style="border: 1px solid #DADCE0; background: #F8F9FA; padding: 8px; font-weight: bold;">${escapeHtml(item.section_no)} · ${escapeHtml(item.section_title)}</td>
