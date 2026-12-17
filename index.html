@@ -6,7 +6,7 @@
   <title>부산대학교 인문대학 AX Worksheets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --g-blue: #1A73E8;
@@ -33,8 +33,8 @@
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 100px;
+      line-height: 1.65;
+      padding-bottom: 110px;
     }
 
     /* Google 4-color Top Bar */
@@ -52,7 +52,7 @@
     .google-bar div:nth-child(4) { flex: 1; background: var(--g-green); }
 
     header {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 32px 20px 20px;
       border-bottom: 1px solid var(--border);
@@ -88,7 +88,7 @@
     }
     .subtitle {
       color: var(--text-sub);
-      font-size: 14px;
+      font-size: 14.5px;
       margin-top: 4px;
     }
 
@@ -105,19 +105,23 @@
     }
     .info-field label {
       display: block;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .info-field input {
       width: 100%;
-      padding: 8px 12px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 15px;
       background: #FFF;
       font-family: inherit;
+    }
+    .info-field input::placeholder {
+      font-size: 14.5px;
+      color: #70757A;
     }
     .info-field input:focus {
       outline: none;
@@ -127,7 +131,7 @@
 
     /* Session Tabs */
     .tabs-container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 20px auto 0;
       padding: 0 20px;
       display: flex;
@@ -164,7 +168,7 @@
 
     /* Main Container */
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 24px auto;
       padding: 0 20px;
     }
@@ -172,9 +176,9 @@
     .section-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 22px;
       box-shadow: 0 1px 3px rgba(60,64,67,0.06);
     }
     .section-header {
@@ -184,47 +188,87 @@
       margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 1px solid #F1F3F4;
+      flex-wrap: wrap;
     }
     .section-badge {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 6px;
       background: var(--g-blue-bg);
       color: var(--g-blue);
     }
     .section-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text-main);
     }
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin: -8px 0 18px;
+    }
 
-    .form-group { margin-bottom: 18px; }
+    /* Larger Inputs & Clearer Placeholders */
+    .form-group { margin-bottom: 22px; }
     .form-group:last-child { margin-bottom: 0; }
     .form-label {
       display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
       color: var(--text-main);
+    }
+    .form-hint {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: -4px;
+      margin-bottom: 8px;
     }
     .form-control {
       width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15.5px;
+      line-height: 1.7;
       font-family: inherit;
       color: var(--text-main);
       background: #FFF;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control::placeholder {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #70757A;
+      opacity: 1;
     }
     .form-control:focus {
       outline: none;
       border-color: var(--g-blue);
       box-shadow: 0 0 0 3px var(--g-blue-bg);
     }
-    textarea.form-control { min-height: 84px; resize: vertical; }
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+    textarea.form-control.tall {
+      min-height: 165px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
 
     /* Helper Prompt Boxes */
     .helper-box {
@@ -244,12 +288,12 @@
       flex-wrap: wrap;
     }
     .helper-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--g-blue);
     }
     .helper-pre {
-      font-size: 13px;
+      font-size: 13.5px;
       white-space: pre-wrap;
       color: var(--text-main);
       background: #FFF;
@@ -258,10 +302,10 @@
       border: 1px solid #E8EAED;
     }
     .btn-small {
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 7px 14px;
+      font-size: 13px;
       font-weight: 600;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: #FFF;
       color: var(--text-main);
@@ -269,21 +313,273 @@
       font-family: inherit;
     }
     .btn-small:hover { background: #F1F3F4; }
+    .btn-small.primary {
+      background: var(--g-blue);
+      color: #FFF;
+      border-color: var(--g-blue);
+    }
+    .btn-small.primary:hover { background: var(--g-blue-hover); }
+    .btn-small.green {
+      background: var(--g-green);
+      color: #FFF;
+      border-color: var(--g-green);
+    }
+    .btn-small.green:hover { background: #2D9249; }
+
+    /* =========================================================
+       7회차 최종 PRD 빌더 전용 UI 스타일
+    ========================================================== */
+    .s7-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .s7-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .s7-banner h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+    .s7-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--g-green-bg);
+      color: #137333;
+    }
+    .s7-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .s7-progress-track {
+      flex: 1;
+      height: 8px;
+      background: #E8EAED;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .s7-progress-fill {
+      height: 100%;
+      background: var(--g-green);
+      transition: width 0.25s ease;
+    }
+    .s7-progress-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    /* 7회차 진입 경로 선택 카드 */
+    .s7-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) { .s7-mode-grid { grid-template-columns: 1fr; } }
+    .s7-mode-card {
+      text-align: left;
+      background: #FFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .s7-mode-card:hover { border-color: var(--g-blue); }
+    .s7-mode-card.active {
+      border-color: var(--g-blue);
+      background: #F8FAFF;
+      box-shadow: 0 0 0 2px var(--g-blue-bg);
+    }
+    .s7-mode-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .s7-mode-card span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* 같은 PC 자동 감지 알림 바 */
+    .s7-local-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--g-green-bg);
+      border: 1px solid #CEEAD6;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: #137333;
+    }
+
+    /* 6주차 구글 문서 붙여넣기 파서 박스 */
+    .s7-import-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--g-blue);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .s7-import-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .s7-radio-group {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .s7-radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .s7-import-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--g-blue-bg);
+      color: #174EA6;
+      font-size: 13.5px;
+      line-height: 1.6;
+      display: none;
+    }
+    .s7-import-result.show { display: block; }
+
+    /* 7회차 내부 3개 서브 탭 */
+    .s7-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) { .s7-subtabs { grid-template-columns: 1fr; } }
+    .s7-subtab {
+      background: #FFF;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .s7-subtab:hover { border-color: #9AA0A6; }
+    .s7-subtab.active {
+      background: var(--text-main);
+      color: #FFF;
+      border-color: var(--text-main);
+    }
+    .s7-subtab small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+    .s7-subtab strong {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    /* A4 미리보기 용지 */
+    .a4-preview-wrap {
+      background: #F1F3F4;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .a4-paper {
+      background: #FFFFFF;
+      border: 1px solid #DADCE0;
+      border-radius: 4px;
+      box-shadow: 0 4px 18px rgba(32,33,36,0.08);
+      padding: 44px 48px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    @media (max-width: 680px) {
+      .a4-preview-wrap { padding: 12px; }
+      .a4-paper { padding: 24px 18px; }
+    }
+
+    /* 원문 보관함 아코디언 */
+    details.s7-raw-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: var(--bg-card);
+      margin-top: 14px;
+    }
+    details.s7-raw-box summary {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
 
     /* Timer Box for Session 7 */
     .timer-bar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       background: var(--g-green-bg);
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #CEEAD6;
+    }
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .timer-display {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--g-green);
+      font-size: 22px;
+      font-weight: 900;
+      color: #137333;
+      background: #FFF;
+      padding: 4px 14px;
+      border-radius: 8px;
+      border: 1px solid #CEEAD6;
       font-variant-numeric: tabular-nums;
     }
 
@@ -293,14 +589,14 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: 14px 20px;
       z-index: 90;
     }
     .action-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -315,15 +611,15 @@
       align-items: center;
       gap: 6px;
     }
-    .btn-group { display: flex; gap: 10px; }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-primary {
       background: var(--g-blue);
       color: #FFF;
       border: none;
-      padding: 10px 20px;
+      padding: 11px 20px;
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       display: inline-flex;
@@ -332,6 +628,12 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
     .btn-primary:hover { background: var(--g-blue-hover); }
+    .btn-primary.prd-mode {
+      background: #137333;
+    }
+    .btn-primary.prd-mode:hover {
+      background: #0D5B27;
+    }
     .btn-outline {
       background: #FFF;
       color: var(--text-main);
@@ -359,16 +661,34 @@
     .modal-backdrop.show { display: flex; }
     .modal-card {
       background: #FFF;
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       border-radius: 16px;
       padding: 28px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.18);
     }
     .modal-title { font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--g-blue); }
-    .modal-steps { margin: 16px 0; padding-left: 20px; font-size: 14px; color: var(--text-main); }
+    .modal-steps { margin: 16px 0; padding-left: 20px; font-size: 14.5px; color: var(--text-main); line-height: 1.7; }
     .modal-steps li { margin-bottom: 8px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      background: var(--text-main);
+      color: #FFF;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      z-index: 210;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -388,15 +708,15 @@
   <div class="student-info">
     <div class="info-field">
       <label>학번</label>
-      <input type="text" id="meta_id" placeholder="예: 202612345" oninput="saveState()" />
+      <input type="text" id="meta_id" placeholder="예: 202612345" oninput="saveState(); refreshPrdPreviewIfVisible();" />
     </div>
     <div class="info-field">
       <label>이름</label>
-      <input type="text" id="meta_name" placeholder="예: 홍길동" oninput="saveState()" />
+      <input type="text" id="meta_name" placeholder="예: 홍길동" oninput="saveState(); refreshPrdPreviewIfVisible();" />
     </div>
     <div class="info-field">
       <label>전공</label>
-      <input type="text" id="meta_major" placeholder="예: 국어국문학과" oninput="saveState()" />
+      <input type="text" id="meta_major" placeholder="예: 국어국문학과" oninput="saveState(); refreshPrdPreviewIfVisible();" />
     </div>
   </div>
 </header>
@@ -413,8 +733,8 @@
     </div>
     <div class="btn-group">
       <button class="btn-outline" onclick="resetCurrentAnswers()">현재 입력 초기화</button>
-      <button class="btn-primary" onclick="exportToGoogleDocs()">
-        <span>구글 문서로 내보내기 (docs.new)</span>
+      <button class="btn-primary" id="mainExportBtn" onclick="handleMainExport()">
+        <span id="mainExportLabel">구글 문서로 내보내기 (docs.new)</span>
       </button>
     </div>
   </div>
@@ -423,9 +743,9 @@
 <!-- Export Guide Modal -->
 <div class="modal-backdrop" id="exportModal">
   <div class="modal-card">
-    <div class="modal-title">구글 문서(Google Docs) 생성 준비 완료</div>
-    <p style="font-size:14px; color:var(--text-sub);">작성하신 모든 워크시트 내용이 깔끔한 표 서식으로 클립보드에 복사되었습니다.</p>
-    <ol class="modal-steps">
+    <div class="modal-title" id="exportModalTitle">구글 문서(Google Docs) 생성 준비 완료</div>
+    <p id="exportModalDesc" style="font-size:14px; color:var(--text-sub);">작성하신 모든 워크시트 내용이 깔끔한 표 서식으로 클립보드에 복사되었습니다.</p>
+    <ol class="modal-steps" id="exportModalSteps">
       <li>아래 <strong>[새 구글 문서 열기]</strong> 버튼을 누릅니다.</li>
       <li>열린 빈 문서 화면에서 <strong>Ctrl + V</strong> (맥은 <strong>Cmd + V</strong>)를 눌러 붙여넣기 합니다.</li>
       <li>오른쪽 위 <strong>[공유] → [링크가 있는 모든 사용자(뷰어)]</strong>로 변경 후 링크를 복사해 인장 사이트에 제출하세요.</li>
@@ -455,6 +775,8 @@
     </div>
   </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
   // =========================================================================
@@ -505,16 +827,70 @@
     { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"4칸", section_title:"자기 점검 & 6회차 준비", field_id:"s5_self_check", label:"처음 쓰는 사람처럼 눌러 본 점검 (헷갈린 곳 · 엉뚱한 답 · 오류)", type:"textarea", placeholder:"헷갈린 곳: \n엉뚱한 답(가드레일): \n오류·깨짐:", options:"" },
     { session:"5", session_title:"5회차 · AI Studio 입문 & 로그인 구현", section_no:"4칸", section_title:"자기 점검 & 6회차 준비", field_id:"s5_keep_drop", label:"꼭 살릴 핵심 기능 1가지와 과감히 뺄 기능 1가지", type:"textarea", placeholder:"꼭 살릴 핵심 기능 1가지: \n과감히 뺄 기능 1가지:", options:"" },
 
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"PRD v1 → v2 고도화", field_id:"s6_prd_core", label:"PRD 핵심 7요소 요약 (목표·대상·화면·데이터·AI규칙·가드레일·성공기준)", type:"textarea", placeholder:"작성 내용을 정리하세요.", options:"" },
-    { session:"6", session_title:"6회차 · PRD 고도화 & 클리닉", section_no:"1칸", section_title:"PRD v1 → v2 고도화", field_id:"s6_bug_fix", label:"AI 오해 지점(빠뜨림·지어냄·다르게 읽음) 발견 및 v2 수정 내역", type:"textarea", placeholder:"발견한 오해 지점과 수정 프롬프트를 기록하세요.", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"1칸", section_title:"내 앱 한 장 요약 (PRD 총정리)", field_id:"s6_prd_summary", label:"최종 설계서(PRD) 7요소 총정리 (배경·사용자·문제·핵심 기능 1개·화면 흐름 3칸·하지 않을 것·완료 조건)", type:"textarea", placeholder:"1~3. 배경·사용자·문제: \n4. 핵심 기능(딱 1개): \n5. 화면 흐름(처음→중간→끝): \n6. 하지 않을 것(가드레일): \n7. 완료 조건(정상·예외 입력 시 결과):", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"1칸", section_title:"내 앱 한 장 요약 (PRD 총정리)", field_id:"s6_pivot_reason", label:"방향이 바뀐 지점과 이유 (1회차 첫 아이디어 → 지금 모습)", type:"textarea", placeholder:"예: 처음에는 인문대 전체 학과를 다루려 했으나, 4회차 자료 검증 후 정확도를 높이기 위해 국문과 신입생으로 범위를 좁혔다.", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"2칸", section_title:"시험 & 오해 지점 수정 (v1 → v2)", field_id:"s6_test_cases", label:"정상 입력 1개 & 예외 입력(빈 칸·자료 밖 질문 등) 1개 시험 결과", type:"textarea", placeholder:"정상 입력 시험: (입력값 → 화면 결과)\n예외 입력 시험: (입력값 → 화면 결과)", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"2칸", section_title:"시험 & 오해 지점 수정 (v1 → v2)", field_id:"s6_misunderstand_fix", label:"AI 오해 지점(빠뜨림·지어냄·다르게 읽음) 발견 및 v1 → v2 수정 기록", type:"textarea", placeholder:"1. [오해 유형: 빠뜨림/지어냄/다르게 읽음] 문제점 → 보낸 수정 요청 → 수정 후 결과", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"2칸", section_title:"시험 & 오해 지점 수정 (v1 → v2)", field_id:"s6_peer_test", label:"옆 사람 3분 사용성 테스트 결과 (설명 없이 눌러 봤을 때 헷갈린 곳 → 고친 점)", type:"textarea", placeholder:"짝꿍이 헷갈린 곳: \n바로 고친 버튼·안내 문구:", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"3칸", section_title:"AI 사용 판단 & 전공의 눈", field_id:"s6_major_insight", label:"전공의 눈: AI 답을 전공 근거로 반박·수정하면서 내 전공을 새롭게 보게 된 점", type:"textarea", placeholder:"AI의 얕거나 틀린 답을 고치면서 깨달은 내 전공의 핵심 가치나 특징을 적어 주세요.", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"3칸", section_title:"AI 사용 판단 & 전공의 눈", field_id:"s6_ai_reject", label:"AI 제안을 거절했거나, 일부러 AI를 안 쓰기로 결정한 구체적 사례", type:"textarea", placeholder:"예: AI가 자동 판정 기능을 제안했지만 오판 위험이 커서 규정 요약만 맡기고 최종 판단은 사용자가 직접 하게 바꿨다.", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"3칸", section_title:"AI 사용 판단 & 전공의 눈", field_id:"s6_harm_guard", label:"사람에게 줄 수 있는 해(피해·오해)와 이를 막기 위해 넣은 안전장치", type:"textarea", placeholder:"예상되는 피해·오해: \n넣어 둔 안전장치(가드레일·출처·주의 문구):", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"4칸", section_title:"나의 역할 구분 & 성장 기록", field_id:"s6_role_split", label:"직접 쓴·결정한 부분 vs AI의 도움을 받은 부분 구분", type:"textarea", placeholder:"내가 직접 한 부분: \nAI 도움을 받은 부분:", options:"" },
+    { session:"6", session_title:"6회차 · 총정리(PRD) & 클리닉", section_no:"4칸", section_title:"나의 역할 구분 & 성장 기록", field_id:"s6_growth_note", label:"1회차 때의 나와 지금을 비교해 가장 달라진 점", type:"textarea", placeholder:"AI를 바라보는 시선이나 다루는 태도에서 가장 크게 달라진 점을 3~4줄로 적어 주세요.", options:"" },
 
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"배포 링크 및 시연 준비", field_id:"s7_deploy_url", label:"최종 배포 URL (또는 30초 시연 영상 링크)", type:"text", placeholder:"https://...", options:"" },
-    { session:"7", session_title:"7회차 · 최종 배포 & 쇼케이스", section_no:"1칸", section_title:"배포 링크 및 시연 준비", field_id:"s7_script", label:"90초 쇼케이스 발표 대본 & 시연 예시 2가지 (정상 사례 / 가드레일 사례)", type:"textarea", placeholder:"발표 대본과 두 가지 시연 시나리오를 작성하세요.", options:"" }
+    { session:"7", session_title:"7회차 · 최종 PRD & 발표 준비", section_no:"1칸", section_title:"최종 PRD 작성", field_id:"prd_project_name", label:"프로젝트 이름", type:"text", placeholder:"예: 국문과 신입생 졸업요건 · 추천 교양 안내 도우미", options:"" }
   ];
+
+  // =========================================================================
+  // 7회차 최종 PRD 전용 스키마 (22개 항목 · 보고서 6개 섹션 1:1 매칭)
+  // =========================================================================
+  const PRD_FIELD_IDS = [
+    'prd_project_name', 'prd_deploy_url', 'prd_one_liner',
+    'prd_background', 'prd_pivot',
+    'prd_mvp_feature', 'prd_flow1', 'prd_flow2', 'prd_flow3', 'prd_done_normal', 'prd_done_exception',
+    'prd_sources', 'prd_ai_role', 'prd_ai_criteria', 'prd_ai_dont', 'prd_ai_fallback', 'prd_major_insight',
+    'prd_test_input', 'prd_test_before', 'prd_test_after', 'prd_peer_test', 'prd_remaining_limit',
+    'prd_ai_reject', 'prd_harm_guard',
+    'prd_my_role', 'prd_ai_role_split', 'prd_meta_sentence', 'prd_growth_note'
+  ];
+
+  const PRD_SAMPLE_EXAMPLE = {
+    prd_project_name: "국문과 신입생 졸업요건 · 추천 교양 안내 도우미",
+    prd_deploy_url: "https://aistudio.google.com/apps/... (30초 시연 영상 병행)",
+    prd_one_liner: "이 앱은 수강신청과 졸업 학점 계산에 어려움을 겪는 국어국문학과 1~2학년 신입생이, 공식 학사안내 자료를 근거로 필수 이수 요건을 정확히 확인하고 학업 계획을 세우도록 돕는 AI 학사 안내 웹앱이다.",
+    prd_background: "매 학기 수강신청 기간마다 신입생들은 전공필수·전공선택·교양 영역별 이수 학점 기준표가 너무 복잡해 실수로 필수 과목을 놓치곤 한다. 기존 일반 AI 챗봇에 물어보면 타 대학 기준이나 옛날 학칙을 섞어 그럴듯한 거짓말(환각)을 내놓는 문제가 있었다.",
+    prd_pivot: "1회차에는 '인문대학 전체 12개 학과 통합 학사 안내 앱'으로 기획했으나, 4회차 자료 검증 과정에서 학과마다 졸업요건과 예외 조항이 크게 달라 오류 위험이 높음을 확인했다. 정확도를 높이기 위해 '국어국문학과 2026학번 기준'으로 대상을 좁혀 핵심 기능의 신뢰도를 확보했다.",
+    prd_mvp_feature: "학생이 궁금한 학사 질문을 입력하면, 검증된 '2026 인문대학 학사안내 PDF' 내용만 근거로 [핵심 결론 1줄 + 세부 기준표 + 주의사항] 카드로 정리해 출력하는 기능",
+    prd_flow1: "접속 후 학번(입학년도)을 선택하고 졸업요건·이수 학점 관련 질문을 입력창에 작성한다.",
+    prd_flow2: "[진단하기] 버튼을 누르면 빈 칸 여부를 먼저 검사한 뒤, 검증된 학사 기준표와 가드레일 지시문을 바탕으로 답변을 생성한다.",
+    prd_flow3: "[결론 1줄 + 기준표] 카드가 출력되며, 하단 공식 확인 안내를 확인하고 [결과 복사] 버튼으로 메모장에 저장한다.",
+    prd_done_normal: "국문과 전공필수 학점, 복수전공 신청 시기 등 자료 내 질문을 입력하면 누락 없이 [결론 1줄 + 표] 형식으로 5초 이내에 출력된다.",
+    prd_done_exception: "① 빈 칸으로 버튼 클릭 시 API를 호출하지 않고 '질문을 입력해 주세요' 안내 표시 ② 타 단과대 요건·학자금 대출 등 자료 밖 질문 시 추측 없이 정해진 거절 멘트 출력.",
+    prd_sources: "1. 부산대학교 인문대학 (2026). 2026학년도 인문대학 학사안내 가이드 (강사 제공 PDF)\n2. 부산대학교 국어국문학과 (2026). 2026학년도 교육과정 및 졸업이수기준표 (학과 홈페이지 공식 공지)",
+    prd_ai_role: "국어국문학과 신입생의 수강신청과 졸업요건을 친절하고 정확하게 안내하는 학사 조교",
+    prd_ai_criteria: "반드시 제공된 '2026 인문대 학사안내 PDF'와 '국문과 교육과정 기준표'만 근거로 삼아 학점과 이수 구분을 설명한다.",
+    prd_ai_dont: "자료에 없는 학칙·교수님·강의실·타 학과 기준을 추측해 지어내지 않는다. 학생의 개인정보(학번·이름 등)를 요구하지 않는다.",
+    prd_ai_fallback: "죄송합니다. 현재 제공된 국어국문학과 학사 안내 자료 범위 밖의 질문입니다. 정확한 확인은 학과 사무실 또는 공식 학사공지를 이용해 주세요.",
+    prd_major_insight: "4회차 원문 대조 과정에서 일반 AI가 '전공기초'와 '전공필수'의 학점 인정 조건을 혼동하고, 고전문학 관련 필수 이수 트랙의 맥락을 빠뜨리는 것을 발견했다. 학사 규정 역시 단순 숫자 나열이 아니라 전공 교육과정의 취지와 예외 맥락을 읽는 사람의 해석이 필수적임을 다시 확인했다.",
+    prd_test_input: "국어국문학과 2026년 2학기 'AI와 고전문학' 수업 교수님 성함이랑 강의실 알려줘",
+    prd_test_before: "자료에 없는 가상의 수업인데도 '김OO 교수님, 인문관 302호'라고 뻔뻔하게 지어내어 출력함 (오해 유형: 지어냄)",
+    prd_test_after: "가드레일 규칙을 보강하고 같은 질문을 다시 입력하자 '현재 제공된 국문과 학사 안내 자료 범위 밖의 질문입니다' 거절 멘트가 정확히 출력됨.",
+    prd_peer_test: "짝꿍에게 설명 없이 3분간 사용해 보게 했을 때, 처음 화면에서 어떤 질문을 넣어야 할지 몰라 멈칫했다. 입력창 아래에 '자주 묻는 예시 질문 칩 3개'를 추가해 클릭 한 번으로 바로 체험할 수 있게 개선했다.",
+    prd_remaining_limit: "편입생·복수전공생의 학점 교차 인정 예외 조항과 실시간 학기별 개설 강좌 시간표는 현재 PDF 자료에 포함되지 않아 검증하지 못했다.",
+    prd_ai_reject: "AI가 학생이 들은 과목을 입력하면 '졸업 가능 / 불가능'을 자동으로 최종 판정해 주는 기능을 제안했다. 하지만 예외 규정 하나로 오판할 위험이 커서 AI 제안을 거절하고, AI는 규정 요약만 맡기고 최종 점검은 학생이 체크리스트로 직접 확인하도록 설계를 바꿨다.",
+    prd_harm_guard: "예상되는 해: 잘못된 학점 안내를 맹신해 필수 과목을 수강하지 못하면 졸업이 1학기 미뤄지는 큰 불이익이 발생할 수 있다.\n안전장치: ① 자료 밖 질문 즉시 거절(가드레일) ② 모든 답변 카드 하단에 '기준 연도(2026) 및 학과 사무실 최종 확인 필수' 경고 배너 고정.",
+    prd_my_role: "문제 정의 및 대상 축소 결정, 공식 학사안내 PDF 선별 및 원문 대조(팩트체크), AI 가드레일·거절 멘트 설계, 같은 입력 전후 비교 검증 및 UI 개선 지시",
+    prd_ai_role_split: "초기 아이디어 10개 확장, HTML/React 화면 코드 생성 및 수정, 3분 발표 대본 길이 점검",
+    prd_meta_sentence: "나는 '학과마다 다른 예외 규정 때문에 AI가 잘못 판정할 위험' 때문에 '자동 합격 판정 기능을 빼고 규정 요약 + 거절 멘트 중심 구조'를 결정했고, '없는 수업명을 넣었을 때 지어내지 않고 정중히 거절하는 것'을 확인했다. 아직 '편입생·복수전공생의 학점 교차 인정 예외 조항'은 확인하지 못했다.",
+    prd_growth_note: "1회차에는 AI가 내놓는 그럴듯한 답변을 그대로 믿고 기능을 많이 붙이는 것에만 욕심을 냈다. 7주를 거치며 이제는 'AI에게 무엇을 시킬까'보다 'AI가 어디서 틀릴 수 있고, 언제 멈추게 할 것인가'를 먼저 설계하는 주체적인 태도로 바뀌었다."
+  };
 
   let schema = [];
   let answers = {};
   let currentSession = "1";
+  let s7EntryMode = "import";   // 'import' (구글 문서 불러오기) | 'direct' (결석자·처음부터 직접 쓰기)
+  let s7SubTab = "prd";         // 'prd' | 'preview' | 'practice'
+  let s7PreviewSample = false;
   let timerInterval = null;
   let timerSeconds = 0;
 
@@ -528,7 +904,6 @@
     "7": "#34A853"
   };
 
-  // URL의 ?session=N 또는 #sN에서 요청된 회차 번호 추출
   function getRequestedSession() {
     const urlParams = new URLSearchParams(window.location.search);
     const paramSession = urlParams.get('session');
@@ -538,7 +913,6 @@
     return null;
   }
 
-  // CSV Parser (handles quoted multiline values)
   function parseCSV(text) {
     const rows = [];
     let row = [], cell = '', inQuotes = false;
@@ -601,7 +975,11 @@
       schema = FALLBACK_DATA;
     }
 
-    // 요청된 회차(?session=N 또는 #sN)가 시트에 존재하면 그 회차를 첫 화면으로 설정
+    // 7회차 탭이 시트에 없더라도 항상 7회차 PRD 탭이 보이도록 보장
+    if (!schema.some(d => String(d.session).trim() === "7")) {
+      schema.push({ session:"7", session_title:"7회차 · 최종 PRD & 발표 준비", section_no:"1칸", section_title:"최종 PRD 작성", field_id:"prd_project_name", label:"프로젝트 이름", type:"text", placeholder:"", options:"" });
+    }
+
     const availableSessions = [...new Set(schema.map(d => String(d.session).trim()))];
     const requested = getRequestedSession();
     const lastSaved = localStorage.getItem('humanities_maker_last_session');
@@ -616,6 +994,7 @@
 
     renderTabs();
     renderWorksheet();
+    updateBottomActionBar();
   }
 
   function renderTabs() {
@@ -625,7 +1004,8 @@
       const sId = String(item.session).trim();
       if (!seen.has(sId)) {
         seen.add(sId);
-        sessions.push({ id: sId, title: item.session_title });
+        const title = sId === "7" ? "7회차 · 최종 PRD & 발표 준비" : item.session_title;
+        sessions.push({ id: sId, title });
       }
     });
 
@@ -642,17 +1022,42 @@
     currentSession = String(sessionId).trim();
     localStorage.setItem('humanities_maker_last_session', currentSession);
 
-    // 주소창에 현재 회차 반영 (기존 csv 파라미터가 있으면 유지)
     const urlParams = new URLSearchParams(window.location.search);
     urlParams.set('session', currentSession);
     history.replaceState(null, '', `?${urlParams.toString()}#s${currentSession}`);
 
     renderTabs();
     renderWorksheet();
+    updateBottomActionBar();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function updateBottomActionBar() {
+    const btn = document.getElementById('mainExportBtn');
+    const lbl = document.getElementById('mainExportLabel');
+    if (currentSession === "7") {
+      btn.classList.add('prd-mode');
+      lbl.textContent = '최종 PRD 구글 문서로 내보내기 (docs.new)';
+    } else {
+      btn.classList.remove('prd-mode');
+      lbl.textContent = '구글 문서로 내보내기 (docs.new)';
+    }
+  }
+
+  function handleMainExport() {
+    if (currentSession === "7") {
+      exportFinalPrdToGoogleDocs();
+    } else {
+      exportToGoogleDocs();
+    }
+  }
+
   function renderWorksheet() {
+    if (currentSession === "7") {
+      renderSession7PRD();
+      return;
+    }
+
     const container = document.getElementById('worksheetContainer');
     const items = schema.filter(d => String(d.session).trim() === currentSession);
 
@@ -669,18 +1074,6 @@
     });
 
     let html = '';
-
-    // 7회차 상단 90초 타이머 제공
-    if (currentSession === "7") {
-      html += `
-        <div class="timer-bar">
-          <span style="font-size:13px; font-weight:700; color:var(--g-green);">⏱ 90초 발표 연습 타이머</span>
-          <span class="timer-display" id="timerDisplay">00:00</span>
-          <button class="btn-small" onclick="toggleTimer()" id="timerToggleBtn">시작</button>
-          <button class="btn-small" onclick="resetTimer()">초기화</button>
-        </div>
-      `;
-    }
 
     sections.forEach(sec => {
       const color = SESSION_COLORS[currentSession] || '#1A73E8';
@@ -709,7 +1102,6 @@
         html += `</div>`;
       });
 
-      // 4회차: s4_skill_role이 포함된 섹션(4칸 또는 2칸) 하단에 Skill 자동 조합 박스 제공
       if (currentSession === "4" && sec.fields.some(f => f.field_id === 's4_skill_role')) {
         html += `
           <div class="helper-box">
@@ -722,7 +1114,6 @@
         `;
       }
 
-      // 5회차 2칸 하단에 AI Studio 첫 요청 자동 조합 박스 제공
       if (currentSession === "5" && sec.no === "2칸") {
         html += `
           <div class="helper-box" style="border-left-color: var(--g-red);">
@@ -739,6 +1130,876 @@
     });
 
     container.innerHTML = html;
+  }
+
+  // =========================================================================
+  // 7회차 전용: 최종 PRD 보고서 작성기 + 6주차 구글 문서 불러오기 + A4 미리보기 + 발표 연습 탭
+  // =========================================================================
+  function hasLocalPrevData() {
+    const keys = ['s4_app_goal','s4_core_sources','s4_skill_role','s5_flow_start','s6_prd_summary','s6_prd_core','s6_pivot_reason','s6_major_insight','s6_ai_reject','s6_harm_guard','s6_role_split','s6_growth_note'];
+    return keys.some(k => (answers[k] || '').trim().length > 0);
+  }
+
+  function getPrdFilledCount() {
+    return PRD_FIELD_IDS.filter(id => (answers[id] || '').trim().length > 0).length;
+  }
+
+  function renderSession7PRD() {
+    const container = document.getElementById('worksheetContainer');
+    const filled = getPrdFilledCount();
+    const total = PRD_FIELD_IDS.length;
+    const pct = Math.round((filled / total) * 100);
+    const localExists = hasLocalPrevData();
+
+    let html = `
+      <!-- 7회차 상단 안내 및 진행률 -->
+      <div class="s7-banner">
+        <div class="s7-banner-top">
+          <div>
+            <span class="s7-pill">최종 제출용 (8번째 인장 · 마감 12/20 일 · 현장 심사 12/21 월 15:30 인문관 315호)</span>
+            <h2 style="margin-top:8px;">최종 PRD 보고서 작성기</h2>
+          </div>
+        </div>
+        <p style="font-size:14px; color:var(--text-sub); margin-bottom:10px;">
+          7회차에서 <b>[최종 PRD 구글 문서로 내보내기]</b>를 누르면 연습 메모 없이 <b>심사 제출용 전문가 보고서(PRD) 서식만</b> 깔끔하게 복사됩니다.
+        </p>
+
+        <div class="s7-progress-wrap">
+          <div class="s7-progress-track"><div class="s7-progress-fill" id="prdProgressFill" style="width:${pct}%"></div></div>
+          <span class="s7-progress-label" id="prdProgressLabel">PRD 작성률 ${filled} / ${total} (${pct}%)</span>
+        </div>
+
+        <!-- 2가지 진입 경로 선택 -->
+        <div class="s7-mode-grid">
+          <button class="s7-mode-card ${s7EntryMode === 'import' ? 'active' : ''}" onclick="setS7EntryMode('import')">
+            <strong>① 6주차 구글 문서에서 불러오기</strong>
+            <span>다른 PC에서 작성했거나 일부만 적은 6주차 구글 문서를 통째로 붙여넣어 자동으로 PRD 칸을 채웁니다.</span>
+          </button>
+          <button class="s7-mode-card ${s7EntryMode === 'direct' ? 'active' : ''}" onclick="setS7EntryMode('direct')">
+            <strong>② 6주차 없이 처음부터 바로 쓰기 (결석자용)</strong>
+            <span>6주차 기록이 없거나 새로 깔끔하게 정리하고 싶다면 바로 아래 PRD 1~6번 칸을 직접 채웁니다.</span>
+          </button>
+        </div>
+
+        ${localExists ? `
+          <div class="s7-local-bar">
+            <span>💻 <b>같은 브라우저에 저장된 1~6주차 기록이 감지되었습니다!</b> 클릭 한 번으로 PRD 빈 칸에 바로 채울 수 있습니다.</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-small green" onclick="pullFromLocalStorage(false)">빈 칸만 자동 채우기</button>
+              <button class="btn-small" onclick="pullFromLocalStorage(true)">전체 덮어쓰기</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- 6주차 구글 문서 붙여넣기 파서 (import 모드일 때만 펼침) -->
+      ${s7EntryMode === 'import' ? `
+        <div class="s7-import-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:15.5px; color:var(--g-blue);">📄 6주차 구글 문서 내용 붙여넣기 → PRD 자동 반영</strong>
+            <button class="btn-small" onclick="setS7EntryMode('direct')">불러오기 창 닫기</button>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-sub); margin-bottom:10px;">
+            내 6주차 구글 문서를 열어 <b>Ctrl+A(전체 선택) → Ctrl+C(복사)</b>한 뒤, 아래 칸에 그대로 붙여넣고 <b>[자동 분석해서 PRD에 반영]</b>을 누르세요. 일부 질문만 작성했더라도 작성된 항목만 안전하게 채워집니다.
+          </p>
+          <textarea class="form-control tall" id="s7RawImportText" placeholder="여기에 6주차 구글 문서(또는 1~6주차 통합 구글 문서)의 전체 내용을 Ctrl+V로 붙여넣으세요.&#10;&#10;예)&#10;방향이 바뀐 지점과 이유&#10;처음에는 인문대 전체 학과를 다루려 했으나...&#10;전공의 눈: AI 답을 전공 근거로 반박·수정하면서...">${escapeHtml(answers['_s7_raw_import'] || '')}</textarea>
+          <div class="s7-import-actions">
+            <div class="s7-radio-group">
+              <label><input type="radio" name="importStrategy" value="empty" checked /> 빈 칸만 채우기 (추천 · 기존 입력 보호)</label>
+              <label><input type="radio" name="importStrategy" value="overwrite" /> 전체 덮어쓰기</label>
+            </div>
+            <button class="btn-small primary" style="padding:9px 18px; font-size:14px;" onclick="parseAndApplyGoogleDoc()">자동 분석해서 PRD에 반영</button>
+          </div>
+          <div class="s7-import-result" id="s7ImportResult"></div>
+        </div>
+      ` : ''}
+
+      <!-- 7회차 내부 3개 서브 탭 -->
+      <div class="s7-subtabs">
+        <button class="s7-subtab ${s7SubTab === 'prd' ? 'active' : ''}" onclick="setS7SubTab('prd')">
+          <small>STEP 1 · 최종 제출 문서</small>
+          <strong>최종 PRD 작성 (1~6번)</strong>
+        </button>
+        <button class="s7-subtab ${s7SubTab === 'preview' ? 'active' : ''}" onclick="setS7SubTab('preview')">
+          <small>STEP 2 · 서식 확인</small>
+          <strong>A4 보고서 실시간 미리보기</strong>
+        </button>
+        <button class="s7-subtab ${s7SubTab === 'practice' ? 'active' : ''}" onclick="setS7SubTab('practice')">
+          <small>STEP 3 · 연습 전용 (PRD 미포함)</small>
+          <strong>3분 발표 대본 · Q&A · 리허설</strong>
+        </button>
+      </div>
+    `;
+
+    if (s7SubTab === 'prd') {
+      html += renderPrdFormHtml();
+    } else if (s7SubTab === 'preview') {
+      html += renderPrdPreviewTabHtml();
+    } else {
+      html += renderPracticeTabHtml();
+    }
+
+    container.innerHTML = html;
+
+    if (s7SubTab === 'preview') {
+      refreshPrdPreviewIfVisible();
+    }
+  }
+
+  function prdInput(id, label, hint, placeholder, type = 'textarea', extraClass = '') {
+    const val = answers[id] || '';
+    const hintHtml = hint ? `<span class="form-hint">${hint}</span>` : '';
+    if (type === 'text') {
+      return `
+        <div class="form-group">
+          <label class="form-label" for="${id}">${label}</label>
+          ${hintHtml}
+          <input type="text" class="form-control ${extraClass}" id="${id}" value="${escapeHtml(val)}" placeholder="${escapeHtml(placeholder)}" oninput="updatePrdField('${id}', this.value)" />
+        </div>
+      `;
+    }
+    return `
+      <div class="form-group">
+        <label class="form-label" for="${id}">${label}</label>
+        ${hintHtml}
+        <textarea class="form-control ${extraClass}" id="${id}" placeholder="${escapeHtml(placeholder).replace(/\n/g, '&#10;')}" oninput="updatePrdField('${id}', this.value)">${escapeHtml(val)}</textarea>
+      </div>
+    `;
+  }
+
+  function renderPrdFormHtml() {
+    const rawSaved = (answers['_s7_raw_import'] || '').trim();
+    return `
+      <!-- 0. 문서 기본 정보 & 한 줄 요약 -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#E8F0FE; color:#1A73E8;">표지 · 요약</span>
+          <h2 class="section-title">프로젝트 기본 정보 및 한 줄 요약</h2>
+        </div>
+        <p class="section-desc">작성자(학번·이름·전공)는 페이지 맨 위 학생 정보 칸에서 자동으로 들어갑니다.</p>
+        <div class="grid-2">
+          ${prdInput('prd_project_name', '프로젝트 이름 (앱 제목)', '', '예: 국문과 신입생 졸업요건 · 추천 교양 안내 도우미', 'text')}
+          ${prdInput('prd_deploy_url', '최종 배포 URL (또는 30초 시연 영상 링크)', '', '예: https://aistudio.google.com/apps/... (또는 30초 영상 링크)', 'text')}
+        </div>
+        ${prdInput('prd_one_liner', '내 앱 한 줄 요약 (보고서 맨 위 강조 박스)', '누구의 어떤 불편을, 어떤 방식으로 해결하는 앱인지 한 문장으로 요약하세요.', '예: 이 앱은 수강신청과 졸업 학점 계산에 어려움을 겪는 국어국문학과 1~2학년 신입생이, 공식 학사안내 자료를 근거로 필수 이수 요건을 정확히 확인하도록 돕는 AI 학사 안내 웹앱이다.', 'textarea')}
+      </div>
+
+      <!-- 1. 프로젝트 배경 및 문제 정의 -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#E8F0FE; color:#1A73E8;">SECTION 1</span>
+          <h2 class="section-title">1. 프로젝트 배경 및 문제 정의</h2>
+        </div>
+        ${prdInput('prd_background', '대상 사용자 및 출발한 불편함 (문제 배경)', '내 삶이나 전공 수업에서 출발한 구체적인 불편함과 기존 방식(또는 일반 AI)의 한계를 적어 주세요.', '예: 매 학기 수강신청 기간마다 신입생들은 전공필수·교양 학점 기준표가 너무 복잡해 필수 과목을 놓치곤 한다. 일반 AI 챗봇에 물어보면 타 대학 기준이나 옛날 학칙을 섞어 거짓말(환각)을 내놓는 문제가 있었다.', 'textarea')}
+        ${prdInput('prd_pivot', '방향 전환 기록 (1회차 초기 아이디어 → 최종안)', '심사 1번 핵심 항목! 처음 아이디어에서 범위·대상·기능이 바뀐 지점과 이유를 적어 주세요.', '예: 1회차에는 인문대학 전체 학과 통합 앱으로 기획했으나, 4회차 자료 검증 중 학과마다 규정이 너무 달라 오류 위험이 큼을 확인했다. 정확도를 높이기 위해 국어국문학과 2026학번 기준으로 대상을 좁혔다.', 'textarea')}
+      </div>
+
+      <!-- 2. 핵심 기능 및 사용자 흐름 -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#E6F4EA; color:#137333;">SECTION 2</span>
+          <h2 class="section-title">2. 핵심 기능 및 사용자 흐름</h2>
+        </div>
+        ${prdInput('prd_mvp_feature', '핵심 기능 (MVP 딱 1개)', '완성도 평가는 내가 PRD에 정한 핵심 기능 1개가 기준입니다. 확실히 돌아가는 1개로 못 박으세요.', '예: 학생이 궁금한 학사 질문을 입력하면, 검증된 2026 인문대학 학사안내 PDF 내용만 근거로 [핵심 결론 1줄 + 세부 기준표 + 주의사항] 카드로 정리해 출력하는 기능', 'textarea')}
+        <div class="grid-3">
+          ${prdInput('prd_flow1', '① 처음 (접속 · 입력)', '', '예: 접속 후 입학년도를 선택하고 궁금한 졸업요건 질문을 입력창에 작성한다.', 'textarea')}
+          ${prdInput('prd_flow2', '② 중간 (핵심 처리)', '', '예: [진단하기] 버튼을 누르면 빈 칸을 먼저 검사한 뒤 검증 자료와 가드레일로 답변을 생성한다.', 'textarea')}
+          ${prdInput('prd_flow3', '③ 끝 (결과 · 다음 행동)', '', '예: [결론 1줄 + 기준표] 카드가 출력되며 [결과 복사] 버튼으로 저장한다.', 'textarea')}
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          ${prdInput('prd_done_normal', '정상 입력 완료 조건', '대표 질문을 넣었을 때 어떤 모양으로 나오면 완성인가요?', '예: 국문과 전공필수 학점 등 자료 내 질문을 입력하면 [결론 1줄 + 표] 형식으로 출력된다.', 'textarea')}
+          ${prdInput('prd_done_exception', '예외 입력 완료 조건', '빈 칸 클릭, 자료 밖 질문 시 어떻게 반응해야 하나요?', '예: ① 빈 칸 클릭 시 API를 호출하지 않고 입력 안내 표시 ② 자료 밖 질문 시 추측 없이 정해진 거절 멘트 출력.', 'textarea')}
+        </div>
+      </div>
+
+      <!-- 3. 전공 근거 및 AI 설계 -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#FEF7E0; color:#9A4E00;">SECTION 3</span>
+          <h2 class="section-title">3. 전공 근거 및 AI 설계 (지시문 · 가드레일)</h2>
+        </div>
+        ${prdInput('prd_sources', '핵심 근거 자료 목록 (APA 출처 포함)', 'AI가 반드시 따라야 할 기준표·PDF·논문 출처를 적어 주세요.', '예:\n1. 부산대학교 인문대학 (2026). 2026학년도 인문대학 학사안내 가이드 (PDF)\n2. 부산대학교 국어국문학과 (2026). 교육과정 및 졸업이수기준표', 'textarea')}
+        <div class="grid-2">
+          ${prdInput('prd_ai_role', '1. AI 역할', '', '예: 국어국문학과 신입생의 수강신청과 졸업요건을 친절하고 정확하게 안내하는 학사 조교', 'textarea')}
+          ${prdInput('prd_ai_criteria', '2. 판단 기준', '', '예: 반드시 제공된 2026 인문대 학사안내 PDF와 국문과 기준표만 근거로 삼아 판정한다.', 'textarea')}
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          ${prdInput('prd_ai_dont', '3. 하지 말 것 (금지 규칙)', '', '예: 자료에 없는 학칙·교수님·강의실을 추측해 지어내지 않는다. 개인정보를 요구하지 않는다.', 'textarea')}
+          ${prdInput('prd_ai_fallback', '4. 거절 시 표준 안내 멘트', '', '예: 죄송합니다. 현재 제공된 국어국문학과 학사 안내 자료 범위 밖의 질문입니다. 학과 사무실에 문의해 주세요.', 'textarea')}
+        </div>
+        <div style="margin-top:14px;">
+          ${prdInput('prd_major_insight', '전공의 눈: AI를 반박·수정하며 내 전공을 새로 보게 된 점 (동점 시 1순위)', 'AI의 틀리거나 얕은 답을 전공 지식으로 고치면서 깨달은 내 전공의 핵심 가치나 특징을 적어 주세요.', '예: AI는 전공기초와 전공필수의 이수 조건을 혼동하고 고전문학 트랙의 맥락을 빠뜨렸다. 학사 규정 역시 단순 숫자 나열이 아니라 전공 교육과정의 취지를 읽는 사람의 해석이 필수적임을 다시 깨달았다.', 'textarea', 'tall')}
+        </div>
+      </div>
+
+      <!-- 4. 검증 및 수정 이력 (v1 → v2) -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#FCE8E6; color:#A50E0E;">SECTION 4</span>
+          <h2 class="section-title">4. 검증 및 수정 이력 (v1 → v2)</h2>
+        </div>
+        <p class="section-desc">문제가 났던 <b>똑같은 입력값</b>을 수정 후에도 다시 넣어 비교한 기록과, 아직 확인하지 못한 남은 한계를 솔직하게 적습니다.</p>
+        <div class="grid-3">
+          ${prdInput('prd_test_input', '같은 입력값 (테스트 질문)', '', '예: 국어국문학과 2026년 2학기 "AI와 고전문학" 수업 교수님 성함이랑 강의실 알려줘', 'textarea')}
+          ${prdInput('prd_test_before', '수정 전 (v1 오해 · 문제점)', '', '예: 자료에 없는 가상의 수업인데도 "김OO 교수님, 인문관 302호"라고 뻔뻔하게 지어냄 (오해 유형: 지어냄)', 'textarea')}
+          ${prdInput('prd_test_after', '수정 후 (v2 개선 확인)', '', '예: 가드레일 규칙을 보강하고 같은 질문을 다시 넣자 정해진 거절 멘트가 정확히 출력됨.', 'textarea')}
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          ${prdInput('prd_peer_test', '동료 3분 사용성 테스트 개선 사항', '짝꿍이 설명 없이 써 봤을 때 헷갈린 곳과 고친 점', '예: 처음 화면에서 뭘 물어야 할지 몰라 멈칫해서, 입력창 아래에 예시 질문 칩 3개를 추가했다.', 'textarea')}
+          ${prdInput('prd_remaining_limit', '아직 확인하지 못한 남은 한계', '시간·자료·기술 제약으로 아직 검증하지 못한 부분을 솔직히 적으세요.', '예: 편입생·복수전공생의 학점 교차 인정 예외 조항과 실시간 개설 시간표는 자료에 없어 검증하지 못했다.', 'textarea')}
+        </div>
+      </div>
+
+      <!-- 5. AI 사용 판단 및 안전장치 -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#FCE8E6; color:#A50E0E;">SECTION 5</span>
+          <h2 class="section-title">5. AI 사용 판단 및 안전장치 (동점 시 2순위)</h2>
+        </div>
+        ${prdInput('prd_ai_reject', 'AI 제안을 거절했거나, 일부러 AI를 안 쓰기로 결정한 사례', 'AI가 추천한 기능·방식을 그대로 따르지 않고 내가 직접 바꾸거나 뺀 구체적인 사례를 적어 주세요.', '예: AI가 졸업 가능/불가능을 자동 판정하는 기능을 제안했지만, 예외 규정 하나로 오판할 위험이 커서 거절하고 규정 요약만 맡긴 뒤 최종 판단은 사용자가 체크리스트로 하게 바꿨다.', 'textarea', 'tall')}
+        ${prdInput('prd_harm_guard', '사람에게 줄 수 있는 해(피해·오해)와 안전장치', '내 앱이 틀린 답을 내놓거나 잘못 쓰였을 때 생길 수 있는 피해와 이를 막기 위해 넣은 장치를 적어 주세요.', '예:\n예상되는 해: 잘못된 학점 안내를 믿고 필수 과목을 놓치면 졸업이 1학기 미뤄질 수 있다.\n안전장치: 자료 밖 질문 즉시 거절(가드레일) + 모든 답변 카드 하단에 "학과 사무실 최종 확인 필수" 경고 배너 고정.', 'textarea', 'tall')}
+      </div>
+
+      <!-- 6. 역할 구분 및 아키텍트 회고 -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#E6F4EA; color:#137333;">SECTION 6</span>
+          <h2 class="section-title">6. 역할 구분 및 아키텍트 회고</h2>
+        </div>
+        <div class="grid-2">
+          ${prdInput('prd_my_role', '내가 직접 결정 · 작성한 몫', '', '예: 문제 정의 및 대상 축소, 공식 PDF 선별 및 원문 대조(팩트체크), AI 가드레일 설계, 같은 입력 전후 검증 및 UI 개선 지시', 'textarea')}
+          ${prdInput('prd_ai_role_split', 'AI의 도움을 받은 몫', '', '예: 초기 아이디어 10개 확장, HTML/React 화면 코드 생성 및 수정, 3분 발표 대본 길이 점검', 'textarea')}
+        </div>
+        <div style="margin-top:14px;">
+          ${prdInput('prd_meta_sentence', '핵심 메타인지 한 문장 (보고서 인용구 박스)', '아래 문장 틀의 빈칸 4개를 내 프로젝트 이야기로 채워 보세요.', '나는 [이유] 때문에 [바꾼 것/유지한 것]을 결정했고, [전후 비교로 확인한 것]을 확인했다. 아직 [확인하지 못한 남은 한계]은 확인하지 못했다.', 'textarea')}
+        </div>
+        ${prdInput('prd_growth_note', '1회차 때의 나와 지금을 비교해 가장 달라진 점', '', '예: 1회차에는 AI의 그럴듯한 답변을 그대로 믿고 기능을 많이 붙이려 했지만, 지금은 "AI가 어디서 틀릴 수 있고 언제 멈추게 할 것인가"를 먼저 설계하는 태도로 바뀌었다.', 'textarea')}
+
+        ${rawSaved ? `
+          <details class="s7-raw-box">
+            <summary>📌 불러온 6주차 원문 메모 보관함 (자동 분류되지 않은 문장을 참고할 때 펼쳐보기)</summary>
+            <pre style="white-space:pre-wrap; font-size:13px; color:#5F6368; margin-top:10px; line-height:1.6; max-height:260px; overflow-y:auto;">${escapeHtml(rawSaved)}</pre>
+          </details>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderPrdPreviewTabHtml() {
+    return `
+      <div class="section-card" style="padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="font-size:15.5px;">📄 최종 PRD A4 보고서 미리보기</strong>
+            <p style="font-size:13.5px; color:var(--text-sub); margin-top:2px;">아래 화면 그대로 구글 문서(docs.new)에 붙여넣어집니다. 빈 칸이 보이면 [최종 PRD 작성] 탭에서 마저 채워 주세요.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-small ${!s7PreviewSample ? 'primary' : ''}" onclick="togglePrdPreviewSample(false)">내 작성 내용 보기</button>
+            <button class="btn-small ${s7PreviewSample ? 'primary' : ''}" onclick="togglePrdPreviewSample(true)">모범 작성 예시 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="a4-preview-wrap">
+        <div class="a4-paper">
+          <div id="livePrdDocument" style="font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #202124; line-height: 1.65; font-size: 14px;"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPracticeTabHtml() {
+    return `
+      <div class="timer-bar">
+        <div class="timer-left">
+          <span style="font-size:14px; font-weight:700; color:#137333;">⏱ 3분(180초) 현장 심사 발표 연습 타이머</span>
+          <span class="timer-display" id="timerDisplay">00:00</span>
+          <span style="font-size:13px; color:#137333;">발표 3분 + 질의응답 2분 = 총 5분 이내</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-small green" onclick="toggleTimer()" id="timerToggleBtn">시작</button>
+          <button class="btn-small" onclick="resetTimer()">초기화</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-badge" style="background:#E6F4EA; color:#137333;">연습 전용 · PRD 미포함</span>
+          <h2 class="section-title">3분 발표 대본 · Q&A · 짝 리허설 메모</h2>
+        </div>
+        <p class="section-desc">여기에 적은 내용은 브라우저에 자동 저장되지만, <b>[최종 PRD 구글 문서로 내보내기]에는 포함되지 않습니다.</b> 편하게 발표 연습용으로 활용하세요.</p>
+
+        ${prdInput('s7_pitch_script', '3분(180초) 6문장 발표 대본 (약 600~750자)', '① 문제·대상 → ② 방향 전환 → ③ 전공의 눈 → ④ 수정 전후 비교 → ⑤ AI 거절·안전 → ⑥ 역할 구분·변화', '1. 문제·대상: \n2. 방향 전환: \n3. 전공의 눈: \n4. 수정 전후 비교: \n5. AI 거절·안전장치: \n6. 역할 구분·변화(남은 한계 포함):', 'textarea', 'tall')}
+        ${prdInput('s7_demo_two', '시연 예시 2가지 (정상 작동 1개 + 가드레일/예외 방어 1개)', '', '① 잘 되는 대표 예시: \n② 가드레일 방어(또는 같은 입력 수정 확인) 예시:', 'textarea')}
+        ${prdInput('s7_qa_prep', '최종 심사 예시 질문 7가지 중 까다로웠던 질문 & 내 답변 메모', '', '까다로웠던 질문: \n내 답변 정리:', 'textarea')}
+        ${prdInput('s7_peer_feedback', '짝 5분 실전 리허설 피드백 3가지', '① 내가 이해한 문제 ② 가장 기억나는 판단 ③ 더 보고 싶은 근거', '1. 짝이 이해한 문제: \n2. 가장 기억나는 판단: \n3. 더 보고 싶은 근거: \n→ 심사 전 보완할 1곳:', 'textarea')}
+      </div>
+    `;
+  }
+
+  function setS7EntryMode(mode) {
+    s7EntryMode = mode;
+    renderSession7PRD();
+  }
+
+  function setS7SubTab(tab) {
+    s7SubTab = tab;
+    renderSession7PRD();
+    window.scrollTo({ top: 180, behavior: 'smooth' });
+  }
+
+  function togglePrdPreviewSample(useSample) {
+    s7PreviewSample = useSample;
+    renderSession7PRD();
+  }
+
+  function updatePrdField(fieldId, value) {
+    answers[fieldId] = value;
+    saveState();
+    const filled = getPrdFilledCount();
+    const total = PRD_FIELD_IDS.length;
+    const pct = Math.round((filled / total) * 100);
+    const fillEl = document.getElementById('prdProgressFill');
+    const lblEl = document.getElementById('prdProgressLabel');
+    if (fillEl) fillEl.style.width = pct + '%';
+    if (lblEl) lblEl.textContent = `PRD 작성률 ${filled} / ${total} (${pct}%)`;
+  }
+
+  function refreshPrdPreviewIfVisible() {
+    const el = document.getElementById('livePrdDocument');
+    if (!el) return;
+    el.innerHTML = buildFinalPrdReportHtml(s7PreviewSample);
+  }
+
+  // =========================================================================
+  // 6주차(및 1~6주차) 구글 문서 텍스트 자동 파싱 → PRD 칸 반영 엔진
+  // =========================================================================
+  function cleanValue(str) {
+    if (!str) return '';
+    return str
+      .replace(/\(미작성\)/g, '')
+      .replace(/^\s*[:\-–—]\s*/, '')
+      .trim();
+  }
+
+  function extractSubLabel(block, patterns) {
+    if (!block) return '';
+    const lines = block.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      for (const p of patterns) {
+        const m = lines[i].match(p);
+        if (m) {
+          let collected = [m[1] ? m[1].trim() : ''];
+          // Collect continuation lines until next numbered/labeled section
+          for (let j = i + 1; j < lines.length; j++) {
+            const nxt = lines[j].trim();
+            if (!nxt) break;
+            if (/^(\d+[\.~]\s*|[①②③④⑤⑥⑦]|[\-\*]\s*[^:\n]{1,18}:|배경|사용자|문제|핵심\s*기능|화면\s*흐름|하지\s*않을\s*것|완료\s*조건|정상\s*입력|예외\s*입력|내가\s*직접|AI\s*도움)/.test(nxt)) break;
+            collected.push(nxt);
+          }
+          const res = collected.filter(Boolean).join('\n').trim();
+          if (res) return res;
+        }
+      }
+    }
+    return '';
+  }
+
+  function parseGoogleDocToPrd(rawText) {
+    const text = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const extracted = {};
+
+    // 1. 학생 메타정보 추출 (학번 / 이름 / 전공)
+    const idMatch = text.match(/학번[\t\s:]+([0-9]{6,12})/);
+    const nameMatch = text.match(/이름[\t\s:]+([가-힣a-zA-Z]{2,10})/);
+    const majorMatch = text.match(/전공[\t\s:]+([가-힣a-zA-Z\s]{2,20})/);
+    if (idMatch && !document.getElementById('meta_id').value.trim()) {
+      document.getElementById('meta_id').value = idMatch[1].trim();
+    }
+    if (nameMatch && nameMatch[1].trim() !== '미입력' && !document.getElementById('meta_name').value.trim()) {
+      document.getElementById('meta_name').value = nameMatch[1].trim();
+    }
+    if (majorMatch && majorMatch[1].trim() !== '미입력' && !document.getElementById('meta_major').value.trim()) {
+      document.getElementById('meta_major').value = majorMatch[1].trim().split(/\s{2,}|\t/)[0];
+    }
+
+    // 2. 구글 문서 복사본은 표 셀이 탭(\t) 또는 줄바꿈으로 구분됨.
+    //    항목 라벨 키워드와 매핑 규칙 정의
+    const SECTION_MARKERS = [
+      { key: '_s6_prd_summary', regex: /(최종\s*설계서\s*\(PRD\)\s*7요소[^\n]*|PRD\s*핵심\s*7요소[^\n]*)/ },
+      { key: 'prd_pivot', regex: /(방향이\s*바뀐\s*지점과\s*이유[^\n]*)/ },
+      { key: '_s6_test_cases', regex: /(정상\s*입력\s*1개[^\n]*예외\s*입력[^\n]*)/ },
+      { key: '_s6_misunderstand_fix', regex: /(AI\s*오해\s*지점[^\n]*수정\s*(기록|내역)[^\n]*)/ },
+      { key: 'prd_peer_test', regex: /(옆\s*사람\s*3분\s*사용성\s*테스트[^\n]*)/ },
+      { key: 'prd_major_insight', regex: /(전공의\s*눈\s*:[^\n]*|내\s*전공을\s*새롭게\s*보게\s*된\s*점[^\n]*)/ },
+      { key: 'prd_ai_reject', regex: /(AI\s*제안을\s*거절했거나[^\n]*)/ },
+      { key: 'prd_harm_guard', regex: /(사람에게\s*줄\s*수\s*있는\s*해[^\n]*)/ },
+      { key: '_s6_role_split', regex: /(직접\s*쓴[·\s]*결정한\s*부분[^\n]*AI의\s*도움을\s*받은\s*부분[^\n]*)/ },
+      { key: 'prd_growth_note', regex: /(1회차\s*때의\s*나와\s*지금을\s*비교해[^\n]*)/ },
+      // 4~5회차 항목도 통합 문서에 포함되어 있으면 함께 인식
+      { key: 'prd_one_liner', regex: /(내\s*웹앱의\s*한\s*줄\s*목표와\s*주\s*사용자[^\n]*)/ },
+      { key: 'prd_sources', regex: /(핵심\s*자료\s*\(내\s*AI가\s*꼭\s*따라야[^\n]*)/ },
+      { key: 'prd_ai_fallback', regex: /(거절\s*시\s*앱\s*화면에\s*띄울\s*표준\s*안내\s*멘트[^\n]*)/ },
+      { key: 'prd_ai_role', regex: /(1\.\s*역할\s*\(누구에게[^\n]*)/ },
+      { key: 'prd_ai_criteria', regex: /(2\.\s*판단\s*기준\s*\(반드시[^\n]*)/ },
+      { key: 'prd_ai_dont', regex: /(3\.\s*하지\s*말\s*것\s*\(추측[^\n]*)/ },
+      { key: 'prd_flow1', regex: /(처음\s*\(접속했을\s*때\s*보이는\s*첫\s*화면[^\n]*)/ },
+      { key: 'prd_flow2', regex: /(중간\s*\(버튼을\s*눌렀을\s*때[^\n]*)/ },
+      { key: 'prd_flow3', regex: /(끝\s*\(결과가\s*화면에\s*나오는\s*모양[^\n]*)/ },
+      { key: 'prd_project_name', regex: /(6가지\s*기준으로\s*고른\s*최종\s*아이디어[^\n]*)/ }
+    ];
+
+    // Find all marker positions in text
+    const hits = [];
+    SECTION_MARKERS.forEach(m => {
+      const match = m.regex.exec(text);
+      if (match) {
+        hits.push({
+          key: m.key,
+          start: match.index,
+          end: match.index + match[0].length
+        });
+      }
+    });
+
+    // Also add structural stop markers (e.g., "1칸 ·", "2칸 ·", "6회차 ·", "7회차 ·", "구분\t항목")
+    const stopRegex = /(^|\n)(?:\d+회차\s*·[^\n]+|\d+칸\s*·[^\n]+|구분[\t\s]+항목[\t\s]+작성\s*내용)/g;
+    let sm;
+    while ((sm = stopRegex.exec(text)) !== null) {
+      hits.push({ key: '_STOP', start: sm.index, end: sm.index + sm[0].length });
+    }
+
+    hits.sort((a, b) => a.start - b.start);
+
+    const rawSegments = {};
+    for (let i = 0; i < hits.length; i++) {
+      const cur = hits[i];
+      if (cur.key === '_STOP') continue;
+      const nextStart = (i + 1 < hits.length) ? hits[i + 1].start : text.length;
+      const chunk = cleanValue(text.slice(cur.end, nextStart));
+      if (chunk) rawSegments[cur.key] = chunk;
+    }
+
+    // Direct mappings
+    Object.keys(rawSegments).forEach(k => {
+      if (k.startsWith('prd_') && rawSegments[k]) {
+        extracted[k] = rawSegments[k];
+      }
+    });
+
+    // Sub-parse 6주차 PRD 7요소
+    if (rawSegments['_s6_prd_summary']) {
+      const b = rawSegments['_s6_prd_summary'];
+      const bg = extractSubLabel(b, [/1~3\.\s*배경[^:]*:(.*)/, /배경[^:]*:(.*)/]);
+      const mvp = extractSubLabel(b, [/4\.\s*핵심\s*기능[^:]*:(.*)/, /핵심\s*기능[^:]*:(.*)/]);
+      const flow = extractSubLabel(b, [/5\.\s*화면\s*흐름[^:]*:(.*)/, /화면\s*흐름[^:]*:(.*)/]);
+      const dont = extractSubLabel(b, [/6\.\s*하지\s*않을\s*것[^:]*:(.*)/, /하지\s*않을\s*것[^:]*:(.*)/, /가드레일[^:]*:(.*)/]);
+      const done = extractSubLabel(b, [/7\.\s*완료\s*조건[^:]*:(.*)/, /완료\s*조건[^:]*:(.*)/]);
+
+      if (bg) extracted['prd_background'] = bg;
+      else if (!extracted['prd_background']) extracted['prd_background'] = b;
+      if (mvp) extracted['prd_mvp_feature'] = mvp;
+      if (dont && !extracted['prd_ai_dont']) extracted['prd_ai_dont'] = dont;
+      if (done) extracted['prd_done_normal'] = done;
+      if (flow && !extracted['prd_flow1']) {
+        const parts = flow.split(/→|->/).map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 3) {
+          extracted['prd_flow1'] = parts[0];
+          extracted['prd_flow2'] = parts[1];
+          extracted['prd_flow3'] = parts.slice(2).join(' → ');
+        } else {
+          extracted['prd_flow1'] = flow;
+        }
+      }
+    }
+
+    // Sub-parse 6주차 시험 결과 & 오해 지점 수정
+    if (rawSegments['_s6_test_cases']) {
+      const tc = rawSegments['_s6_test_cases'];
+      const norm = extractSubLabel(tc, [/정상\s*입력[^:]*:(.*)/]);
+      const exc = extractSubLabel(tc, [/예외\s*입력[^:]*:(.*)/]);
+      if (norm && !extracted['prd_done_normal']) extracted['prd_done_normal'] = norm;
+      if (exc) extracted['prd_done_exception'] = exc;
+      if (exc && !extracted['prd_test_input']) extracted['prd_test_input'] = exc;
+    }
+
+    if (rawSegments['_s6_misunderstand_fix']) {
+      const mf = rawSegments['_s6_misunderstand_fix'];
+      const parts = mf.split(/→|->/).map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 3) {
+        extracted['prd_test_before'] = parts[0];
+        extracted['prd_test_after'] = parts.slice(1).join(' → ');
+      } else {
+        extracted['prd_test_before'] = mf;
+      }
+    }
+
+    // Sub-parse 6주차 역할 구분
+    if (rawSegments['_s6_role_split']) {
+      const rs = rawSegments['_s6_role_split'];
+      const my = extractSubLabel(rs, [/내가\s*직접[^:]*:(.*)/, /직접\s*한\s*부분[^:]*:(.*)/]);
+      const ai = extractSubLabel(rs, [/AI\s*도움[^:]*:(.*)/, /AI의\s*도움[^:]*:(.*)/]);
+      if (my) extracted['prd_my_role'] = my;
+      else extracted['prd_my_role'] = rs;
+      if (ai) extracted['prd_ai_role_split'] = ai;
+    }
+
+    return extracted;
+  }
+
+  function applyExtractedToPrd(extracted, overwrite) {
+    let appliedCount = 0;
+    let skippedCount = 0;
+
+    PRD_FIELD_IDS.forEach(id => {
+      const newVal = (extracted[id] || '').trim();
+      if (!newVal) return;
+      const curVal = (answers[id] || '').trim();
+      if (overwrite || !curVal) {
+        answers[id] = newVal;
+        appliedCount++;
+      } else {
+        skippedCount++;
+      }
+    });
+
+    saveState();
+    return { appliedCount, skippedCount };
+  }
+
+  function parseAndApplyGoogleDoc() {
+    const rawEl = document.getElementById('s7RawImportText');
+    const rawText = rawEl ? rawEl.value.trim() : '';
+    if (!rawText) {
+      alert('먼저 6주차 구글 문서 내용을 복사해서 위 칸에 붙여넣어 주세요.');
+      return;
+    }
+
+    answers['_s7_raw_import'] = rawText;
+    const strategyEl = document.querySelector('input[name="importStrategy"]:checked');
+    const overwrite = strategyEl && strategyEl.value === 'overwrite';
+
+    const extracted = parseGoogleDocToPrd(rawText);
+    const { appliedCount, skippedCount } = applyExtractedToPrd(extracted, overwrite);
+
+    renderSession7PRD();
+
+    const resBox = document.getElementById('s7ImportResult');
+    if (resBox) {
+      const total = PRD_FIELD_IDS.length;
+      const filledNow = getPrdFilledCount();
+      if (appliedCount > 0) {
+        resBox.innerHTML = `✅ <b>${appliedCount}개 항목</b>을 PRD에 자동으로 반영했습니다! (현재 전체 ${filledNow}/${total}칸 작성됨${skippedCount > 0 ? `, 기존 입력 보호로 ${skippedCount}개 건너뜀` : ''})<br/>아래에서 비어 있는 칸(최종 배포 링크, 같은 입력 전후 비교, 남은 한계 등)만 마저 채워 주세요.`;
+      } else {
+        resBox.innerHTML = `ℹ️ 자동 인식된 새 항목이 없습니다. 구글 문서 제목이 바뀌었거나 이미 모든 칸이 채워져 있을 수 있습니다. 붙여넣은 원문은 맨 아래 <b>[불러온 6주차 원문 메모 보관함]</b>에 안전하게 저장해 두었으니 참고하며 칸을 채워 주세요.`;
+      }
+      resBox.classList.add('show');
+    }
+    showToast(`PRD에 ${appliedCount}개 항목이 반영되었습니다!`);
+  }
+
+  // 같은 브라우저 localStorage에 저장된 1~6주차 기록을 PRD 칸으로 매핑
+  function pullFromLocalStorage(overwrite) {
+    const mapped = {};
+    if (answers['s2_final_choice']) mapped['prd_project_name'] = answers['s2_final_choice'];
+    if (answers['s4_app_goal']) mapped['prd_one_liner'] = answers['s4_app_goal'];
+    if (answers['s4_core_sources']) mapped['prd_sources'] = answers['s4_core_sources'];
+    if (answers['s4_skill_role']) mapped['prd_ai_role'] = answers['s4_skill_role'];
+    if (answers['s4_skill_criteria']) mapped['prd_ai_criteria'] = answers['s4_skill_criteria'];
+    if (answers['s4_skill_dont']) mapped['prd_ai_dont'] = answers['s4_skill_dont'];
+    if (answers['s4_guard_fallback']) mapped['prd_ai_fallback'] = answers['s4_guard_fallback'];
+    if (answers['s5_flow_start']) mapped['prd_flow1'] = answers['s5_flow_start'];
+    if (answers['s5_flow_mid']) mapped['prd_flow2'] = answers['s5_flow_mid'];
+    if (answers['s5_flow_end']) mapped['prd_flow3'] = answers['s5_flow_end'];
+
+    // 6주차 기록 매핑
+    const s6Summary = answers['s6_prd_summary'] || answers['s6_prd_core'] || '';
+    if (s6Summary) {
+      const bg = extractSubLabel(s6Summary, [/1~3\.\s*배경[^:]*:(.*)/, /배경[^:]*:(.*)/]);
+      const mvp = extractSubLabel(s6Summary, [/4\.\s*핵심\s*기능[^:]*:(.*)/, /핵심\s*기능[^:]*:(.*)/]);
+      const done = extractSubLabel(s6Summary, [/7\.\s*완료\s*조건[^:]*:(.*)/, /완료\s*조건[^:]*:(.*)/]);
+      mapped['prd_background'] = bg || s6Summary;
+      if (mvp) mapped['prd_mvp_feature'] = mvp;
+      if (done) mapped['prd_done_normal'] = done;
+    }
+    if (answers['s6_pivot_reason']) mapped['prd_pivot'] = answers['s6_pivot_reason'];
+    if (answers['s6_test_cases']) {
+      const norm = extractSubLabel(answers['s6_test_cases'], [/정상\s*입력[^:]*:(.*)/]);
+      const exc = extractSubLabel(answers['s6_test_cases'], [/예외\s*입력[^:]*:(.*)/]);
+      if (norm && !mapped['prd_done_normal']) mapped['prd_done_normal'] = norm;
+      if (exc) mapped['prd_done_exception'] = exc;
+    }
+    const s6Bug = answers['s6_misunderstand_fix'] || answers['s6_bug_fix'] || '';
+    if (s6Bug) {
+      const parts = s6Bug.split(/→|->/).map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 3) {
+        mapped['prd_test_before'] = parts[0];
+        mapped['prd_test_after'] = parts.slice(1).join(' → ');
+      } else {
+        mapped['prd_test_before'] = s6Bug;
+      }
+    }
+    if (answers['s6_peer_test']) mapped['prd_peer_test'] = answers['s6_peer_test'];
+    if (answers['s6_major_insight']) mapped['prd_major_insight'] = answers['s6_major_insight'];
+    if (answers['s6_ai_reject']) mapped['prd_ai_reject'] = answers['s6_ai_reject'];
+    if (answers['s6_harm_guard']) mapped['prd_harm_guard'] = answers['s6_harm_guard'];
+    if (answers['s6_role_split']) {
+      const my = extractSubLabel(answers['s6_role_split'], [/내가\s*직접[^:]*:(.*)/]);
+      const ai = extractSubLabel(answers['s6_role_split'], [/AI\s*도움[^:]*:(.*)/]);
+      mapped['prd_my_role'] = my || answers['s6_role_split'];
+      if (ai) mapped['prd_ai_role_split'] = ai;
+    }
+    if (answers['s6_growth_note']) mapped['prd_growth_note'] = answers['s6_growth_note'];
+
+    const { appliedCount } = applyExtractedToPrd(mapped, overwrite);
+    renderSession7PRD();
+    showToast(`저장된 1~6주차 기록에서 ${appliedCount}개 항목을 PRD에 채웠습니다!`);
+  }
+
+  // =========================================================================
+  // 전문가 보고서형 최종 PRD HTML 생성기 (구글 문서 완벽 호환 인라인 스타일)
+  // =========================================================================
+  function escBr(str, fallbackText) {
+    const v = (str || '').trim();
+    if (!v) return `<span style="color:#9AA0A6;">${escapeHtml(fallbackText || '(미작성)')}</span>`;
+    return escapeHtml(v).replace(/\n/g, '<br>');
+  }
+
+  function buildFinalPrdReportHtml(useSample = false) {
+    const src = useSample ? PRD_SAMPLE_EXAMPLE : answers;
+    const id = document.getElementById('meta_id').value.trim();
+    const name = document.getElementById('meta_name').value.trim();
+    const major = document.getElementById('meta_major').value.trim();
+    const authorStr = useSample
+      ? '국어국문학과 2학년 · 202512345 김인문'
+      : ([major, id, name].filter(Boolean).join(' · ') || '(학번·이름·전공 미입력)');
+    const today = new Date();
+    const dateStr = `${today.getFullYear()}. ${String(today.getMonth()+1).padStart(2,'0')}. ${String(today.getDate()).padStart(2,'0')}.`;
+
+    return `
+      <div style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #202124; line-height: 1.65; font-size: 13.5px;">
+        <p style="margin:0 0 4px 0; font-size:11px; font-weight:700; color:#5F6368; letter-spacing:0.6px;">
+          부산대학교 인문대학 AX Narrative Architect · 최종 제품 요구사항 정의서 (PRD)
+        </p>
+        <h1 style="margin:0 0 14px 0; font-size:22px; font-weight:900; color:#202124; line-height:1.3; padding-bottom:10px; border-bottom:2px solid #202124;">
+          ${escBr(src['prd_project_name'], '[프로젝트 이름 미입력]')}
+        </h1>
+
+        <table style="width:100%; border-collapse:collapse; margin:0 0 16px 0; font-size:12.5px; border:1px solid #DADCE0;">
+          <tr>
+            <td style="width:16%; background-color:#F8F9FA; color:#5F6368; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">작성자</td>
+            <td style="width:34%; background-color:#FFFFFF; color:#202124; padding:8px 10px; border:1px solid #DADCE0;">${escapeHtml(authorStr)}</td>
+            <td style="width:16%; background-color:#F8F9FA; color:#5F6368; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">버전 / 제출일</td>
+            <td style="width:34%; background-color:#FFFFFF; color:#202124; padding:8px 10px; border:1px solid #DADCE0;">v2.0 (최종) · ${dateStr}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8F9FA; color:#5F6368; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">배포 / 시연 링크</td>
+            <td colspan="3" style="background-color:#FFFFFF; color:#1A73E8; padding:8px 10px; border:1px solid #DADCE0; word-break:break-all;">${escBr(src['prd_deploy_url'], '[최종 배포 URL 또는 30초 시연 영상 링크 미입력]')}</td>
+          </tr>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; margin:0 0 24px 0;">
+          <tr>
+            <td style="background-color:#F8FAFF; border:1px solid #D2E3FC; border-left:4px solid #1A73E8; padding:12px 16px; font-size:13.5px; color:#202124; line-height:1.65;">
+              <strong style="color:#174EA6;">한 줄 요약</strong><br/>
+              ${escBr(src['prd_one_liner'])}
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          1. 프로젝트 배경 및 문제 정의
+        </h2>
+        <p style="margin:0 0 12px 0; font-size:13.5px; color:#202124; line-height:1.7;">
+          ${escBr(src['prd_background'])}
+        </p>
+        <table style="width:100%; border-collapse:collapse; margin:0 0 20px 0;">
+          <tr>
+            <td style="background-color:#F8F9FA; border:1px solid #E8EAED; border-left:4px solid #5F6368; padding:10px 14px; font-size:13px; color:#202124; line-height:1.65;">
+              <strong style="color:#202124;">방향 전환 기록 (초기 아이디어 → 최종안)</strong><br/>
+              ${escBr(src['prd_pivot'])}
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          2. 핵심 기능 및 사용자 흐름
+        </h2>
+        <table style="width:100%; border-collapse:collapse; margin:0 0 14px 0;">
+          <tr>
+            <td style="background-color:#F4FBF7; border:1px solid #CEEAD6; border-left:4px solid #1E8E3E; padding:11px 14px; font-size:13.5px; color:#202124; line-height:1.6;">
+              <strong style="color:#137333;">핵심 기능 (MVP 딱 1개)</strong><br/>
+              ${escBr(src['prd_mvp_feature'])}
+            </td>
+          </tr>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; margin:0 0 14px 0; font-size:13px; border:1px solid #DADCE0;">
+          <tr>
+            <th style="width:33.3%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">① 처음 (접속 · 입력)</th>
+            <th style="width:33.3%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">② 중간 (핵심 처리)</th>
+            <th style="width:33.4%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">③ 끝 (결과 · 다음 행동)</th>
+          </tr>
+          <tr>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_flow1'])}</td>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_flow2'])}</td>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_flow3'])}</td>
+          </tr>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; margin:0 0 20px 0; font-size:13px; border:1px solid #DADCE0;">
+          <tr>
+            <td style="width:22%; background-color:#F8F9FA; font-weight:700; color:#137333; padding:8px 10px; border:1px solid #DADCE0;">정상 입력 완료 조건</td>
+            <td style="padding:8px 10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_done_normal'])}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8F9FA; font-weight:700; color:#A50E0E; padding:8px 10px; border:1px solid #DADCE0;">예외 입력 완료 조건</td>
+            <td style="padding:8px 10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_done_exception'])}</td>
+          </tr>
+        </table>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          3. 전공 근거 및 AI 설계 (지시문 · 가드레일)
+        </h2>
+        <p style="margin:0 0 10px 0; font-size:13px; color:#202124; line-height:1.65;">
+          <strong>핵심 근거 자료 (출처 포함)</strong><br/>
+          ${escBr(src['prd_sources'])}
+        </p>
+        <table style="width:100%; border-collapse:collapse; margin:0 0 14px 0; font-size:13px; border:1px solid #DADCE0;">
+          <tr>
+            <td style="width:22%; background-color:#F8F9FA; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">1. AI 역할</td>
+            <td style="padding:8px 10px; border:1px solid #DADCE0;">${escBr(src['prd_ai_role'])}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8F9FA; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">2. 판단 기준</td>
+            <td style="padding:8px 10px; border:1px solid #DADCE0;">${escBr(src['prd_ai_criteria'])}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8F9FA; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">3. 하지 말 것</td>
+            <td style="padding:8px 10px; border:1px solid #DADCE0;">${escBr(src['prd_ai_dont'])}</td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8F9FA; font-weight:700; padding:8px 10px; border:1px solid #DADCE0;">4. 거절 표준 멘트</td>
+            <td style="padding:8px 10px; border:1px solid #DADCE0; font-weight:700; color:#202124;">${escBr(src['prd_ai_fallback'])}</td>
+          </tr>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; margin:0 0 20px 0;">
+          <tr>
+            <td style="background-color:#FFFDF2; border:1px solid #FDE293; border-left:4px solid #F9AB00; padding:11px 14px; font-size:13px; color:#202124; line-height:1.65;">
+              <strong style="color:#9A4E00;">전공의 눈 (AI를 반박 · 수정하며 전공을 새로 보게 된 점)</strong><br/>
+              ${escBr(src['prd_major_insight'])}
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          4. 검증 및 수정 이력 (v1 → v2)
+        </h2>
+        <table style="width:100%; border-collapse:collapse; margin:0 0 12px 0; font-size:13px; border:1px solid #DADCE0;">
+          <tr>
+            <th style="width:28%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">같은 입력값 (테스트)</th>
+            <th style="width:36%; background-color:#FCE8E6; color:#A50E0E; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">수정 전 (v1 문제)</th>
+            <th style="width:36%; background-color:#E6F4EA; color:#137333; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">수정 후 (v2 개선 확인)</th>
+          </tr>
+          <tr>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_test_input'])}</td>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_test_before'])}</td>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_test_after'])}</td>
+          </tr>
+        </table>
+        <p style="margin:0 0 8px 0; font-size:13px; color:#202124; line-height:1.65;">
+          <strong>• 동료 3분 사용성 테스트 개선:</strong> ${escBr(src['prd_peer_test'])}
+        </p>
+        <p style="margin:0 0 20px 0; font-size:13px; color:#202124; line-height:1.65;">
+          <strong>• 아직 확인하지 못한 남은 한계:</strong> ${escBr(src['prd_remaining_limit'])}
+        </p>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          5. AI 사용 판단 및 안전장치
+        </h2>
+        <p style="margin:0 0 12px 0; font-size:13.5px; color:#202124; line-height:1.7;">
+          <strong>AI 제안을 거절했거나 일부러 안 쓴 사례</strong><br/>
+          ${escBr(src['prd_ai_reject'])}
+        </p>
+        <table style="width:100%; border-collapse:collapse; margin:0 0 20px 0;">
+          <tr>
+            <td style="background-color:#FFF7F6; border:1px solid #FAD2CF; border-left:4px solid #EA4335; padding:11px 14px; font-size:13px; color:#202124; line-height:1.65;">
+              <strong style="color:#A50E0E;">사람에게 줄 수 있는 해(피해 · 오해)와 안전장치</strong><br/>
+              ${escBr(src['prd_harm_guard'])}
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          6. 역할 구분 및 아키텍트 회고
+        </h2>
+        <table style="width:100%; border-collapse:collapse; margin:0 0 14px 0; font-size:13px; border:1px solid #DADCE0;">
+          <tr>
+            <th style="width:50%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">내가 직접 결정 · 작성한 몫</th>
+            <th style="width:50%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">AI의 도움을 받은 몫</th>
+          </tr>
+          <tr>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_my_role'])}</td>
+            <td style="vertical-align:top; padding:10px; border:1px solid #DADCE0; line-height:1.6;">${escBr(src['prd_ai_role_split'])}</td>
+          </tr>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; margin:0 0 12px 0;">
+          <tr>
+            <td style="background-color:#F8F9FA; border:1px solid #DADCE0; padding:12px 16px; font-size:13.5px; color:#202124; font-weight:700; line-height:1.65;">
+              “${escBr(src['prd_meta_sentence'])}”
+            </td>
+          </tr>
+        </table>
+        <p style="margin:0 0 20px 0; font-size:13px; color:#202124; line-height:1.65;">
+          <strong>1회차 대비 가장 달라진 점:</strong> ${escBr(src['prd_growth_note'])}
+        </p>
+
+        <h2 style="margin:22px 0 10px 0; font-size:15.5px; font-weight:900; color:#202124; border-bottom:1px solid #DADCE0; padding-bottom:6px;">
+          7. 최종 실행 화면 (부록)
+        </h2>
+        <table style="width:100%; border-collapse:collapse; margin:0; font-size:12.5px; border:1px solid #DADCE0;">
+          <tr>
+            <th style="width:50%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">① 첫 화면 / 핵심 기능 정상 작동</th>
+            <th style="width:50%; background-color:#F8F9FA; color:#202124; text-align:left; padding:8px 10px; border:1px solid #DADCE0;">② 예외 입력 / 가드레일 방어 화면</th>
+          </tr>
+          <tr>
+            <td style="height:140px; text-align:center; vertical-align:middle; color:#80868B; padding:16px; border:1px solid #DADCE0; background-color:#FAFAFA;">
+              [여기에 최종 웹앱 정상 작동 화면 캡처를 붙여넣으세요]
+            </td>
+            <td style="height:140px; text-align:center; vertical-align:middle; color:#80868B; padding:16px; border:1px solid #DADCE0; background-color:#FAFAFA;">
+              [여기에 예외·거절 멘트 작동 화면 캡처를 붙여넣으세요]
+            </td>
+          </tr>
+        </table>
+      </div>
+    `;
+  }
+
+  async function exportFinalPrdToGoogleDocs() {
+    const docHtml = buildFinalPrdReportHtml(false);
+    const tmpDiv = document.createElement('div');
+    tmpDiv.innerHTML = docHtml;
+    const plainText = tmpDiv.innerText || tmpDiv.textContent || '';
+
+    try {
+      const blobHtml = new Blob([docHtml], { type: 'text/html' });
+      const blobText = new Blob([plainText], { type: 'text/plain' });
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })]);
+
+      document.getElementById('exportModalTitle').textContent = '최종 PRD 보고서 복사 완료 (8번째 인장 제출용)';
+      document.getElementById('exportModalDesc').textContent = '발표 연습 메모를 제외한 최종 PRD 보고서 서식만 클립보드에 복사되었습니다.';
+      document.getElementById('exportModalSteps').innerHTML = `
+        <li>아래 <strong>[새 구글 문서 열기]</strong> 버튼을 누릅니다.</li>
+        <li>열린 빈 문서 화면에서 <strong>Ctrl + V</strong> (맥은 <strong>Cmd + V</strong>)를 눌러 붙여넣기 합니다.</li>
+        <li>문서 맨 아래 <strong>7번(최종 실행 화면)</strong> 표에 내 웹앱 캡처 2장을 붙여넣고, 개인정보·API 키가 없는지 확인하세요.</li>
+        <li>오른쪽 위 <strong>[공유] → [링크가 있는 모든 사용자(뷰어)]</strong>로 변경 후 <strong>12월 20일(일)까지 8번째 인장</strong>으로 제출하세요.</li>
+      `;
+      document.getElementById('exportModal').classList.add('show');
+    } catch (err) {
+      alert('클립보드 복사 권한이 차단되었습니다. 브라우저 주소창 왼쪽 권한 설정에서 클립보드를 허용해 주세요.');
+    }
   }
 
   function buildSkillPrompt() {
@@ -820,6 +2081,19 @@ ${buildSkillPrompt()}
   }
 
   function resetCurrentAnswers() {
+    if (currentSession === "7") {
+      if (s7SubTab === 'practice') {
+        if (!confirm('7회차 발표 연습 메모를 초기화하시겠습니까? (PRD 내용은 유지됩니다)')) return;
+        ['s7_pitch_script','s7_demo_two','s7_qa_prep','s7_peer_feedback'].forEach(k => delete answers[k]);
+      } else {
+        if (!confirm('7회차 최종 PRD에 입력한 내용을 모두 지우시겠습니까? (1~6주차 기록은 유지됩니다)')) return;
+        PRD_FIELD_IDS.forEach(k => delete answers[k]);
+        delete answers['_s7_raw_import'];
+      }
+      saveState();
+      renderWorksheet();
+      return;
+    }
     if (!confirm('현재 차시에 입력한 내용을 모두 지우시겠습니까?')) return;
     schema.filter(d => String(d.session).trim() === currentSession).forEach(f => delete answers[f.field_id]);
     saveState();
@@ -828,10 +2102,10 @@ ${buildSkillPrompt()}
 
   function copyHelperText(elId) {
     const text = document.getElementById(elId).textContent;
-    navigator.clipboard.writeText(text).then(() => alert('클립보드에 복사되었습니다!'));
+    navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다!'));
   }
 
-  // Export clean HTML tables for Google Docs
+  // Export clean HTML tables for Google Docs (Sessions 1~6)
   async function exportToGoogleDocs() {
     const id = document.getElementById('meta_id').value || '미입력';
     const name = document.getElementById('meta_name').value || '미입력';
@@ -840,7 +2114,7 @@ ${buildSkillPrompt()}
     let docHtml = `
       <div style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #202124;">
         <h1 style="font-size: 20pt; color: #1A73E8; border-bottom: 2px solid #1A73E8; padding-bottom: 6px;">
-          [인문대학 웹앱 메이커] 1~7회차 통합 워크시트
+          [인문대학 웹앱 메이커] 1~6회차 통합 워크시트
         </h1>
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 10pt;">
           <tr>
@@ -854,7 +2128,7 @@ ${buildSkillPrompt()}
         </table>
     `;
 
-    const sessions = [...new Set(schema.map(d => String(d.session).trim()))];
+    const sessions = [...new Set(schema.map(d => String(d.session).trim()))].filter(s => s !== "7");
     sessions.forEach(sId => {
       const sItems = schema.filter(d => String(d.session).trim() === sId);
       const sTitle = sItems[0]?.session_title || `${sId}회차`;
@@ -888,13 +2162,21 @@ ${buildSkillPrompt()}
       const blobHtml = new Blob([docHtml], { type: 'text/html' });
       const blobText = new Blob([document.getElementById('worksheetContainer').innerText], { type: 'text/plain' });
       await navigator.clipboard.write([new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })]);
+
+      document.getElementById('exportModalTitle').textContent = '구글 문서(Google Docs) 생성 준비 완료';
+      document.getElementById('exportModalDesc').textContent = '작성하신 1~6회차 워크시트 내용이 깔끔한 표 서식으로 클립보드에 복사되었습니다.';
+      document.getElementById('exportModalSteps').innerHTML = `
+        <li>아래 <strong>[새 구글 문서 열기]</strong> 버튼을 누릅니다.</li>
+        <li>열린 빈 문서 화면에서 <strong>Ctrl + V</strong> (맥은 <strong>Cmd + V</strong>)를 눌러 붙여넣기 합니다.</li>
+        <li>오른쪽 위 <strong>[공유] → [링크가 있는 모든 사용자(뷰어)]</strong>로 변경 후 링크를 복사해 인장 사이트에 제출하세요.</li>
+      `;
       document.getElementById('exportModal').classList.add('show');
     } catch (err) {
       alert('클립보드 복사 권한이 차단되었습니다. 브라우저 주소창 왼쪽 권한 설정에서 클립보드를 허용해 주세요.');
     }
   }
 
-  // Timer functions
+  // Timer functions (3분 = 180초)
   function toggleTimer() {
     const btn = document.getElementById('timerToggleBtn');
     if (timerInterval) {
@@ -910,7 +2192,9 @@ ${buildSkillPrompt()}
         const disp = document.getElementById('timerDisplay');
         if (disp) {
           disp.textContent = `${m}:${s}`;
-          if (timerSeconds > 90) disp.style.color = '#EA4335';
+          if (timerSeconds > 180) disp.style.color = '#EA4335';
+          else if (timerSeconds >= 150) disp.style.color = '#E37400';
+          else disp.style.color = '#137333';
         }
       }, 1000);
     }
@@ -922,8 +2206,16 @@ ${buildSkillPrompt()}
     timerSeconds = 0;
     const disp = document.getElementById('timerDisplay');
     const btn = document.getElementById('timerToggleBtn');
-    if (disp) { disp.textContent = '00:00'; disp.style.color = '#34A853'; }
+    if (disp) { disp.textContent = '00:00'; disp.style.color = '#137333'; }
     if (btn) btn.textContent = '시작';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
   }
 
   // Config Modal
@@ -947,5 +2239,6 @@ ${buildSkillPrompt()}
 
   initApp();
 </script>
+<script src="https://hhhehe22.github.io/copyright/copyright.js"></script>
 </body>
 </html>
